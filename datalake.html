@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Maat Data Lake | Industrial Illusion SARL — Registre Notarié &amp; Plateforme Big Data Panafricaine</title>
-  <meta name="description" content="Maat Data Lake : registre immuable Hyperledger Fabric v2.5 + ancrage Bitcoin OpenTimestamps. Réconciliation double pesée (P1/P2), Africa-Polymer-Dataset, plateforme Big Data panafricaine. Conforme Loi CNDP n° 09-08 & Loi n° 28-00.">
+  <title>Maat Data Lake | Industrial Illusion SARL — Registre Scellé DLT &amp; Plateforme Analytique B2B</title>
+  <meta name="description" content="Maat Data Lake : registre d'intégrité immuable Maat OS et horodatage cryptographique DLT (Merkle Root · SHA-256 &amp; OpenTimestamps). Réconciliation pondérale double pesée (P1/P2), référentiel Africa-Polymer-Dataset et traçabilité ESG. Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP).">
   <meta name="theme-color" content="#090D10">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow">
@@ -45,7 +45,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="assets/tw-config.js"></script>
   <script src="assets/config.js"></script>
-    <script src="assets/monitoring.js" defer></script>
+  <script src="assets/monitoring.js" defer></script>
   <script src="assets/rate-limiter.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <link rel="stylesheet" href="assets/maat.css">
@@ -86,6 +86,19 @@
     }
     main, footer { position: relative; z-index: 10; }
     header { z-index: 50; }
+
+    /* Alignement strict des boutons Header sur index.html, purkemet.html et kmeh20.html */
+    header #loginBtn,
+    header #adminShortcutBtn,
+    header #menuBtn {
+      min-height: 0 !important;
+      min-width: 0 !important;
+    }
+    header #loginBtn,
+    header #adminShortcutBtn {
+      white-space: nowrap !important;
+    }
+
     input, select, textarea, .inp { font-size: 16px !important; }
     @media (min-width: 640px) { input, select, textarea, .inp { font-size: 0.8rem !important; } }
     .btn, button, .step-tab, .data-card, .level-card { min-height: 44px; min-width: 44px; }
@@ -232,7 +245,7 @@
     .terminal-window__dot--g { background: #00FFA3; }
     .polymer-bar-row { display: grid; grid-template-columns: 1fr; gap: 0.5rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
     .polymer-bar-row:last-child { border-bottom: none; }
-    @media (min-width: 640px) { .polymer-bar-row { grid-template-columns: 22ch 1fr 10ch; gap: 1rem; align-items: center; } }
+    @media (min-width: 640px) { .polymer-bar-row { grid-template-columns: 28ch 1fr 8ch; gap: 1rem; align-items: center; } }
     .polymer-bar-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); overflow: hidden; position: relative; }
     .polymer-bar-fill { height: 100%; border-radius: 99px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 12px rgba(0, 255, 163, 0.35); }
     .polymer-bar-fill.pet { background: linear-gradient(90deg, #00B871, #00FFA3); }
@@ -344,15 +357,15 @@
       <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
         <button type="button" id="adminShortcutBtn"
                 onclick="if (window.openAdminLoginModal) window.openAdminLoginModal();"
-                aria-label="Connexion Super-Admin (Email / Mot de passe)"
-                title="Connexion Super-Admin · Email / Mot de passe"
+                aria-label="Connexion Super-Admin (E-mail / Mot de passe)"
+                title="Connexion Super-Admin · E-mail / Mot de passe"
                 class="hidden sm:inline-flex btn btn-au !py-1.5 sm:!py-2 !px-2 sm:!px-3 text-[10px] sm:text-xs font-bold whitespace-nowrap shadow-lg">
           👑 Admin
         </button>
         <button type="button" id="loginBtn"
                 onclick="if (window.ensureInit) window.ensureInit(); if (window.openUniversalLogin) window.openUniversalLogin(); if (window.__eeOnLoginClick) window.__eeOnLoginClick();"
                 aria-label="Connexion à l'espace membre"
-                class="btn btn-g !py-1.5 sm:!py-2 !px-2.5 sm:!px-4 text-[10px] sm:text-xs font-bold whitespace-nowrap shadow-lg">
+                class="btn btn-g cta-inline !py-1.5 sm:!py-2 !px-2.5 sm:!px-4 text-[10px] sm:text-xs font-bold shadow-lg">
           Connexion 🔒
         </button>
         <button type="button" id="menuBtn" onclick="window.toggleMobileNav()"
@@ -363,7 +376,7 @@
 
     <nav id="mobileNavMenu" class="hidden lg:hidden border-t border-white/10 bg-obsidianCard/98 backdrop-blur-xl px-5 py-4 space-y-3 font-mono text-xs uppercase tracking-wider" aria-label="Navigation mobile">
       <a href="index.html" class="block text-slate-300 hover:text-cyberGreen py-2">Accueil</a>
-      <a href="purkemet.html" class="block text-slate-300 hover:text-cyberGreen py-2">PurKemet B2B (Hôtels)</a>
+      <a href="purkemet.html" class="block text-slate-300 hover:text-cyberGreen py-2">PurKemet B2B</a>
       <a href="kmeh20.html" class="block text-slate-300 hover:text-cyberGreen py-2">Architecture K-MEH-20</a>
       <a href="datalake.html" class="block text-cyberGreen font-bold py-2">Maat Data Lake</a>
       <a href="carrieres.html" class="block text-slate-300 hover:text-cyberGreen py-2">Carrières</a>
@@ -371,7 +384,7 @@
       <hr class="border-white/10 my-2">
       <button type="button" onclick="if (window.openAdminLoginModal) window.openAdminLoginModal(); document.getElementById('mobileNavMenu').classList.add('hidden');" class="block w-full text-left text-kemetGoldBright py-2 font-bold">👑 Connexion Super-Admin</button>
       <a href="pwa.html" class="block text-cyberGreen py-2 font-bold">📱 Workstation Opérateur (PWA)</a>
-      <a href="dashboard.html" class="block text-kemetGoldBright py-2">🏨 Espace Client ESG</a>
+      <a href="dashboard.html" class="block text-kemetGoldBright py-2">🏢 Espace Client ESG</a>
       <a href="admin.html" class="block text-slate-400 hover:text-white py-2">👑 Control Tower DG</a>
     </nav>
   </header>
@@ -384,21 +397,21 @@
         <div class="space-y-5 sm:space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyberGreen/10 border border-cyberGreen/40 text-cyberGreen text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase max-w-full">
             <span class="w-1.5 h-1.5 rounded-full bg-cyberGreen animate-pulse shrink-0" aria-hidden="true"></span>
-            <span>🇲🇦 Data Lake Souverain · Conforme Loi CNDP n° 09-08 &amp; Loi n° 28-00</span>
+            <span>🇲🇦 Infrastructure de Traçabilité · Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP)</span>
           </div>
 
           <h2 class="font-kemetTitle text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight leading-[1.02]">
-            Maat Data Lake : <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberGreen via-emerald-300 to-kemetGoldBright">Le Registre Notarié</span> &amp; la Plateforme Big Data Panafricaine
+            Maat Data Lake : <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberGreen via-emerald-300 to-kemetGoldBright">Le Registre Scellé DLT</span> &amp; l'Architecture Analytique B2B
           </h2>
 
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-sans max-w-2xl">
-            Le <strong>noyau de vérité immuable</strong> de l'écosystème Illusion Kemet. Ce registre unifie la collecte décentralisée B2B de <strong class="text-cyberGreen">PurKemet (Track 0)</strong> avec l'intelligence industrielle de <strong class="text-kemetGoldBright">K-MEH-20 (Track 1)</strong>, en scellant chaque kilogramme de matière valorisée dans une chaîne d'intégrité cryptographique Hyperledger Fabric v2.5, ancrée quotidiennement sur la blockchain Bitcoin via OpenTimestamps.
+            Le <strong>noyau d'intégrité immuable</strong> de l'écosystème <strong class="text-white">Industrial Illusion</strong>. Ce registre relie la collecte sélective multi-secteurs de <strong class="text-cyberGreen">PurKemet B2B (Phases 1 &amp; 2)</strong> aux perspectives d'ingénierie industrielle de <strong class="text-kemetGoldBright">K-MEH-20 (Axe R&amp;D Phase 3)</strong>, en scellant chaque kilogramme de matière sèche valorisée dans le moteur opérationnel <strong class="text-white">Maat OS</strong> avec horodatage cryptographique sur registre distribué (<strong class="text-cyberGreen">Merkle Root · SHA-256 &amp; OpenTimestamps</strong>).
           </p>
 
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[10px] sm:text-[11px] font-mono font-bold text-slate-400 border-t border-white/10">
-            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyberGreen"></span>Hyperledger Fabric v2.5</span>
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyberGreen"></span>Registre Opérationnel Maat OS</span>
             <span aria-hidden="true" class="text-slate-600">•</span>
-            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-kemetGoldBright"></span>Bitcoin OpenTimestamps</span>
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-kemetGoldBright"></span>Horodatage DLT OpenTimestamps</span>
             <span aria-hidden="true" class="text-slate-600">•</span>
             <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>SHA-256 &amp; Merkle Root</span>
           </div>
@@ -413,7 +426,7 @@
           </div>
 
           <div class="p-3 bg-black/60 rounded-xl border border-kemetGold/30 text-[10px] font-mono text-slate-400 leading-relaxed max-w-2xl">
-            <strong class="text-kemetGoldBright">Statut Légal &amp; PI :</strong> Plateforme propriétaire avancée, en cours de développement et de préparation au dépôt de brevets auprès de l'<strong class="text-white">OMPIC</strong>. Les algorithmes de réconciliation P1/P2, les modèles spectraux NIR et les pipelines de notarisation font l'objet d'une rétention légale stricte, consultables uniquement en <strong class="text-white">Virtual Data Room</strong> après signature d'un accord de non-divulgation (NDA).
+            <strong class="text-kemetGoldBright">Statut &amp; Propriété Intellectuelle :</strong> Le code source de <strong class="text-white">Maat OS</strong> et les marques associées relèvent de la propriété intellectuelle exclusive d'Industrial Illusion auprès de l'<strong class="text-white">OMPIC</strong>, tandis que le module industriel K-MEH-20 repose sur une <strong class="text-white">architecture propriétaire (en phase de brevetage auprès de l'OMPIC)</strong>. Les algorithmes détaillés de réconciliation pondérale P1/P2 et les référentiels analytiques sont consultables uniquement en <strong class="text-white">Virtual Data Room</strong> après signature préalable d'un accord de confidentialité (NDA).
           </div>
         </div>
 
@@ -431,10 +444,10 @@
           <div class="space-y-3 font-mono text-[11px]">
             <div class="p-3 bg-black/60 rounded-lg border border-cyberGreen/30 space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-cyberGreen font-bold">Track 0 · PurKemet</span>
+                <span class="text-cyberGreen font-bold">Phases 1 &amp; 2 · PurKemet B2B</span>
                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyberGreen/10 border border-cyberGreen/30 text-cyberGreen shrink-0">TERRAIN</span>
               </div>
-              <p class="text-slate-400 font-sans text-[10px]">Collecte décentralisée HoReCa — Pesée P1 certifiée BLE Bluetooth</p>
+              <p class="text-slate-400 font-sans text-[10px]">Collecte sélective multi-secteurs B2B — Pesée P1 connectée (Bluetooth / RS232 verrouillé)</p>
             </div>
 
             <div class="flex justify-center">
@@ -448,7 +461,7 @@
                 <span class="text-kemetGoldBright font-bold leading-tight">Hub Logistique Industrial Illusion</span>
                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-kemetGold/10 border border-kemetGold/30 text-kemetGoldBright shrink-0">PESÉE P2</span>
               </div>
-              <p class="text-slate-400 font-sans text-[10px]">Réconciliation algorithmique Δ ≤ 3% · Variance_Alert si Δ &gt; 3%</p>
+              <p class="text-slate-400 font-sans text-[10px]">Réconciliation pondérale (écart &lt; 3 %) · Alerte d'écart si Δ &ge; 3 %</p>
             </div>
 
             <div class="flex justify-center">
@@ -462,12 +475,12 @@
                 <span class="text-white font-bold">Maat Data Lake</span>
                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 border border-white/20 text-white shrink-0">REGISTRE</span>
               </div>
-              <p class="text-slate-400 font-sans text-[10px]">Scellement SHA-256 · Fabric v2.5 · Ancrage Bitcoin OTS</p>
+              <p class="text-slate-400 font-sans text-[10px]">Scellement SHA-256 · Merkle Root · Horodatage DLT OpenTimestamps</p>
             </div>
           </div>
 
           <div class="pt-3 border-t border-white/10 text-center font-mono text-[10px] text-slate-500">
-            Registre immuable · Fabric v2.5 · Ancrage Bitcoin OTS
+            Registre immuable Maat OS · Merkle Root SHA-256 · OpenTimestamps
           </div>
         </div>
       </div>
@@ -482,7 +495,7 @@
           <div class="flex items-center gap-2 font-mono">
             <span class="w-2 h-2 rounded-full bg-cyberGreen animate-pulse shrink-0"></span>
             <span class="text-cyberGreen font-bold text-[10px] uppercase tracking-widest">Live Telemetry Stream</span>
-            <span class="text-slate-500 text-[9px] hidden sm:inline">· Hyperledger Fabric v2.5 · stream anonymisé</span>
+            <span class="text-slate-500 text-[9px] hidden sm:inline">· Registre Maat OS · flux pseudonymisé SHA-256</span>
           </div>
           <div class="flex items-center gap-1.5 text-[9px] font-mono text-slate-500 uppercase tracking-widest">
             <span class="w-1.5 h-1.5 rounded-full bg-cyberGreen"></span>
@@ -495,7 +508,7 @@
               <span class="ticker-item__dot"></span>
               <span class="ticker-item__hash">NODE · HUB-MARRAKECH-01</span>
               <span style="color:#00FFA3; font-weight:800;">[STATUS: ONLINE]</span>
-              <span style="color:#94A3B8;">— En attente des premières notarisations…</span>
+              <span style="color:#94A3B8;">— En attente des premiers scellements…</span>
             </div>
           </div>
         </div>
@@ -507,9 +520,9 @@
       <div class="border-b border-white/10 pb-4 mb-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2">
         <div>
           <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Indicateurs Consolidés · Plateforme</span>
-          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Métriques Globales Notarisées</h3>
+          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Métriques Globales Scellées</h3>
           <p class="text-xs sm:text-sm text-slate-300 font-sans mt-1 max-w-3xl">
-            Compteurs agrégés issus du registre immuable. Chaque unité est vérifiable par empreinte SHA-256 et ancrée quotidiennement sur Bitcoin via OpenTimestamps.
+            Compteurs agrégés issus du registre opérationnel immuable. Chaque lot validé est vérifiable par empreinte cryptographique SHA-256 et horodaté via le protocole OpenTimestamps.
           </p>
         </div>
         <div class="flex items-center gap-2 text-[10px] font-mono text-slate-500 uppercase tracking-widest">
@@ -522,25 +535,25 @@
         <div class="data-card">
           <span class="data-card__label">Tonnage Global Traité</span>
           <div class="data-card__value" id="kpi-tonnage">—</div>
-          <span class="data-card__unit">kg notarisés</span>
+          <span class="data-card__unit">kg scellés &amp; valorisés</span>
           <span class="data-card__delta" id="kpi-tonnage-status">En attente de données</span>
         </div>
         <div class="data-card">
           <span class="data-card__label">Émissions CO₂e Évitées</span>
           <div class="data-card__value" id="kpi-co2">—</div>
-          <span class="data-card__unit">kg CO₂ eq. · Verra VCS</span>
+          <span class="data-card__unit">kg CO₂ éq. · ADEME / Verra VCS</span>
           <span class="data-card__delta" id="kpi-co2-status">En attente de données</span>
         </div>
         <div class="data-card au">
-          <span class="data-card__label">Africa-Polymer-Dataset</span>
+          <span class="data-card__label">Africa-Polymer-Dataset (R&amp;D)</span>
           <div class="data-card__value" id="kpi-dataset">—</div>
-          <span class="data-card__unit">signatures NIR archivées</span>
+          <span class="data-card__unit">lots &amp; échantillons caractérisés (Phase 3)</span>
           <span class="data-card__delta" id="kpi-dataset-status" style="color:#64748B;">En attente de données</span>
         </div>
         <div class="data-card au">
           <span class="data-card__label">Transactions Scellées</span>
           <div class="data-card__value" id="kpi-tx">—</div>
-          <span class="data-card__unit">Fabric v2.5 · OTS Bitcoin</span>
+          <span class="data-card__unit">Maat OS · Merkle Root SHA-256</span>
           <span class="data-card__delta" id="kpi-tx-status" style="color:#64748B;">En attente de données</span>
         </div>
       </div>
@@ -555,16 +568,16 @@
         <div class="max-w-3xl mx-auto space-y-4">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kemetGold/10 border border-kemetGold/40 text-kemetGoldBright text-[10px] font-mono font-bold tracking-wider uppercase">
             <span class="w-1.5 h-1.5 rounded-full bg-kemetGoldBright"></span>
-            <span>Asset Stratégique · Accès Restreint</span>
+            <span>Actif Stratégique · Accès Restreint</span>
           </div>
           <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white leading-tight">
             Terminal Analytique <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberGreen via-emerald-300 to-kemetGoldBright">Sécurisé</span>
           </h3>
           <p class="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
-            Le Maat Data Lake est un <strong class="text-white">actif stratégique propriétaire à haute valeur commerciale</strong>. L'intégralité des jeux de données analytiques — décomposition polymérique fine, registres de réconciliation P1/P2, catalogues spectraux NIR et bilans carbone certifiés — est protégée par accréditation institutionnelle.
+            Le Maat Data Lake constitue le <strong class="text-white">référentiel analytique et probatoire propriétaire</strong> d'Industrial Illusion. L'intégralité des jeux de données granulaires — caractérisation par filière B2B, journaux de réconciliation pondérale P1/P2, référentiels matière et bilans carbone détaillés — est protégée par accréditation institutionnelle.
           </p>
           <p class="text-xs sm:text-sm text-slate-400 font-sans">
-            L'accès est réservé aux <strong class="text-white">multinationales FMCG, fonds d'investissement, auditeurs ESG accrédités, institutions étatiques (Wilaya de Marrakech-Safi, DGI)</strong> et partenaires industriels liés par NDA.
+            L'accès est réservé aux <strong class="text-white">organisations partenaires grands comptes, auditeurs ESG accrédités, investisseurs qualifiés, institutions publiques (Wilaya, collectivités territoriales, CRI)</strong> et partenaires industriels liés par un accord de confidentialité (NDA).
           </p>
           <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2 font-mono">
             <button type="button" onclick="window.openAccreditModal()" class="btn btn-g w-full sm:w-auto text-xs !py-3.5 px-6 shadow-xl">
@@ -575,7 +588,7 @@
             </button>
           </div>
           <p class="text-[10px] text-slate-500 font-mono max-w-xl mx-auto pt-2">
-            Conformité stricte Loi CNDP n° 09-08. Aucun transfert transfrontalier non autorisé. Journalisation complète des accès (audit trail immuable).
+            Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP). Protection stricte des données et journalisation complète des accès (audit trail immuable).
           </p>
         </div>
       </div>
@@ -587,10 +600,10 @@
     <section id="section-a" class="protected-section is-locked reveal" data-gate="A">
       <div class="protected-section__content glass-panel p-5 sm:p-8 lg:p-10 space-y-6">
         <div class="border-b border-white/10 pb-4">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section A · Protocole Anti-Fraude</span>
-          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Réconciliation de Double Pesée (Hub Logistique Industrial Illusion)</h3>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section A · Protocole Anti-Écart</span>
+          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Réconciliation Pondérale de Double Pesée (Hubs PurKemet)</h3>
           <p class="text-xs sm:text-sm text-slate-300 font-sans mt-1 max-w-3xl">
-            Protocole de contrôle physique en deux temps pour éliminer tout risque de fraude, de coulage de matière ou d'anomalie de pesée entre l'enlèvement client et l'arrivée au Dépôt Central Industrial Illusion (Marrakech).
+            Protocole de contrôle physique contradictoire en deux temps éliminant tout risque d'écart, de perte de matière ou de saisie erronée entre l'enlèvement chez le client B2B et la réception au Hub Logistique PurKemet (Marrakech-Tamansourt et pôles régionaux).
           </p>
         </div>
 
@@ -600,14 +613,14 @@
               <span class="text-cyberGreen font-mono font-bold text-sm">PESÉE #1 · P1</span>
               <span class="text-[9px] px-2 py-0.5 rounded bg-cyberGreen/10 text-cyberGreen border border-cyberGreen/30 font-mono">CLIENT B2B</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Enlèvement Chez le Client</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Enlèvement sur Site Professionnel</h4>
             <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-              À l'enlèvement, chaque sac scellé est pesé sur une <strong>balance industrielle Bluetooth BLE</strong> connectée à la Workstation Maat OS. Toute saisie manuelle au clavier est <strong class="text-cyberGreen">physiquement bloquée</strong> dans l'application : seul le signal certifié de la balance valide la transaction.
+              À l'enlèvement, chaque sac identifié par QR Code est pesé sur une <strong>balance électronique connectée</strong> à la Workstation Maat OS. Toute saisie manuelle au clavier est <strong class="text-cyberGreen">physiquement verrouillée</strong> dans l'application : seul le signal numérique de la balance valide l'enregistrement.
             </p>
             <div class="p-2.5 bg-black/50 rounded-lg border border-white/5 text-[10px] font-mono text-slate-400 space-y-1">
-              <div>→ Protocole GATT Bluetooth BLE</div>
-              <div>→ Signature numérique P1 + horodatage UTC</div>
-              <div>→ Transfert légal de garde de la matière</div>
+              <div>→ Interfaces Bluetooth BLE / RS232 verrouillées</div>
+              <div>→ Empreinte numérique P1 + horodatage UTC</div>
+              <div>→ Bordereau numérique de prise en charge conforme (Loi n° 28-00)</div>
             </div>
           </div>
 
@@ -616,14 +629,14 @@
               <span class="text-kemetGoldBright font-mono font-bold text-sm">PESÉE #2 · P2</span>
               <span class="text-[9px] px-2 py-0.5 rounded bg-kemetGold/10 text-kemetGoldBright border border-kemetGold/30 font-mono">HUB</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Arrivée au Dépôt Central Industrial Illusion (Marrakech)</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Réception au Hub Logistique Industrial Illusion</h4>
             <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-              À l'arrivée au Dépôt Central Industrial Illusion (Marrakech), chaque lot fait l'objet d'une <strong>seconde pesée de contrôle</strong> sur pont-bascule étalonné. La mesure est automatiquement réconciliée avec P1 par l'algorithme Maat OS.
+              À l'arrivée au dépôt, chaque lot fait l'objet d'une <strong>seconde pesée contradictoire</strong> sur nos bascules et plateformes de pesage industrielles étalonnées (interfaces RS232 / Bluetooth verrouillées). La mesure est automatiquement rapprochée de P1 par le moteur Maat OS.
             </p>
             <div class="p-2.5 bg-black/50 rounded-lg border border-white/5 text-[10px] font-mono text-slate-400 space-y-1">
-              <div>→ Pont-bascule certifié (étalonnage annuel)</div>
-              <div>→ Mesure P2 automatique (SCADA)</div>
-              <div>→ Scellement cryptographique du lot</div>
+              <div>→ Bascules et plateformes industrielles étalonnées</div>
+              <div>→ Acquisition numérique directe dans Maat OS</div>
+              <div>→ Scellement cryptographique SHA-256 du lot</div>
             </div>
           </div>
         </div>
@@ -634,28 +647,28 @@
               <path d="M12 2 L20 6 L20 12 C20 17 16 20 12 22 C8 20 4 17 4 12 L4 6 Z" stroke="#00FFA3" stroke-width="1.8" stroke-linejoin="round"/>
               <path d="M8 12 L11 15 L16 9" stroke="#00FFA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="text-cyberGreen font-mono font-bold text-sm uppercase tracking-widest">Algorithme de Variance Volumétrique Δ</span>
+            <span class="text-cyberGreen font-mono font-bold text-sm uppercase tracking-widest">Algorithme de Réconciliation Pondérale Δ</span>
           </div>
           <div class="p-4 bg-black/80 rounded-lg border border-white/10 font-mono text-xs text-slate-300 text-center space-y-1">
             <div class="text-base">Δ = | P1 − P2 | / P1</div>
-            <div class="text-slate-500 text-[11px]">Seuil de tolérance</div>
-            <div class="text-2xl font-black text-cyberGreen">Δ ≤ 3%</div>
+            <div class="text-slate-500 text-[11px]">Seuil de tolérance opérationnel</div>
+            <div class="text-2xl font-black text-cyberGreen">Δ &lt; 3 %</div>
           </div>
           <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-            <strong class="text-white">En cas de dépassement (Δ &gt; 3%) :</strong> le système bloque automatiquement l'accréditation du lot, génère un <strong class="text-red-400">Variance_Alert</strong> et congèle la transaction pour vérification inspectionnelle. Aucun poids non réconcilié ne peut être notarisé.
+            <strong class="text-white">En cas de dépassement (Δ &ge; 3 %) :</strong> le système suspend automatiquement la validation du lot, déclenche une <strong class="text-red-400">alerte d'écart</strong> et gèle la transaction pour inspection physique contradictoire au dépôt. Aucun lot non réconcilié ne peut être scellé au registre.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 font-mono text-[10px]">
             <div class="p-2 bg-black/50 rounded border border-cyberGreen/30 text-center">
-              <div class="text-cyberGreen font-bold">Δ ≤ 1%</div>
-              <div class="text-slate-500">Auto-validé</div>
+              <div class="text-cyberGreen font-bold">Δ &le; 1 %</div>
+              <div class="text-slate-500">Validation directe</div>
             </div>
             <div class="p-2 bg-black/50 rounded border border-kemetGold/40 text-center">
-              <div class="text-kemetGoldBright font-bold">1% &lt; Δ ≤ 3%</div>
-              <div class="text-slate-500">Revue opérateur</div>
+              <div class="text-kemetGoldBright font-bold">1 % &lt; Δ &lt; 3 %</div>
+              <div class="text-slate-500">Contrôle opérateur</div>
             </div>
             <div class="p-2 bg-black/50 rounded border border-red-500/40 text-center">
-              <div class="text-red-400 font-bold">Δ &gt; 3%</div>
-              <div class="text-slate-500">Blocage + alerte</div>
+              <div class="text-red-400 font-bold">Δ &ge; 3 %</div>
+              <div class="text-slate-500">Gel &amp; inspection physique</div>
             </div>
           </div>
         </div>
@@ -673,7 +686,7 @@
           <span class="gate-lock__badge">ACCÈS RESTREINT · ACCRÉDITATION REQUISE</span>
           <h4 class="font-kemetTitle text-base font-bold text-white mb-1">Section A · Réconciliation P1/P2</h4>
           <p class="text-[11px] text-slate-400 font-sans leading-relaxed mb-3">
-            Les registres de double pesée, les seuils de variance et les historiques d'alertes sont protégés par accréditation institutionnelle.
+            Les journaux de double pesée, les protocoles de réconciliation pondérale et les historiques d'alertes sont protégés par accréditation institutionnelle.
           </p>
           <button type="button" onclick="window.openAccreditModal()" class="btn btn-g w-full text-[10px] !py-2.5">
             Demander l'Accréditation 🔒
@@ -688,94 +701,94 @@
     <section id="section-b" class="protected-section is-locked reveal" data-gate="B">
       <div class="protected-section__content glass-panel p-5 sm:p-8 lg:p-10 space-y-6">
         <div class="border-b border-white/10 pb-4">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section B · Big Data Analytics</span>
-          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Modèle de Données &amp; Décomposition Polymérique</h3>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section B · Caractérisation Matière</span>
+          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Modèle de Données &amp; Caractérisation des Fractions Sèches</h3>
           <p class="text-xs sm:text-sm text-slate-300 font-sans mt-1 max-w-3xl">
-            Caractérisation moléculaire et commerciale des flux. Chaque fraction est documentée avec sa densité, son point de fusion, son taux d'humidité et sa valorisation marché.
+            Référentiel physique et environnemental des flux secs non dangereux pris en charge par PurKemet. Chaque fraction est qualifiée selon ses standards de pureté industrielle (Grade A &ge; 98 %) et ses facteurs certifiés d'émissions évitées (ADEME Base Empreinte / Verra VCS).
           </p>
         </div>
 
         <div class="p-5 bg-black/60 rounded-2xl border border-cyberGreen/30">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-            <span class="text-cyberGreen font-mono font-bold text-[11px] uppercase tracking-widest">Répartition Volumétrique Globale</span>
-            <span class="text-[10px] font-mono text-slate-500">Source : registre immuable · MAJ 24h</span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-white/10 pb-3 mb-3">
+            <span class="text-cyberGreen font-mono font-bold text-[11px] uppercase tracking-wider">Profil Pondéral de Référence (Baseline Urbaine &amp; HoReCa — 100 % Fraction Sèche)</span>
+            <span class="text-[10px] font-mono text-slate-400">Les gisements industriels, logistiques et tertiaires disposent d'une caractérisation dédiée par filière</span>
           </div>
           <div class="space-y-0">
             <div class="polymer-bar-row">
-              <span class="text-white font-bold">PET Transparent Grade-A</span>
-              <div class="polymer-bar-track"><div class="polymer-bar-fill pet" style="width:31%"></div></div>
-              <span class="text-cyberGreen text-right font-bold">31%</span>
+              <span class="text-white font-bold">PET Transparent &amp; Coloré Grade A</span>
+              <div class="polymer-bar-track"><div class="polymer-bar-fill pet" style="width:30%"></div></div>
+              <span class="text-cyberGreen text-right font-bold">30 %</span>
             </div>
             <div class="polymer-bar-row">
-              <span class="text-white font-bold">Carton Ondulé d'Emballage</span>
-              <div class="polymer-bar-track"><div class="polymer-bar-fill card" style="width:26%"></div></div>
-              <span class="text-kemetGold text-right font-bold">26%</span>
+              <span class="text-white font-bold">Carton Ondulé &amp; Papier</span>
+              <div class="polymer-bar-track"><div class="polymer-bar-fill card" style="width:20%"></div></div>
+              <span class="text-kemetGold text-right font-bold">20 %</span>
             </div>
             <div class="polymer-bar-row">
-              <span class="text-white font-bold">PE-HD Rigide Industriel</span>
-              <div class="polymer-bar-track"><div class="polymer-bar-fill hd" style="width:18%"></div></div>
-              <span class="text-emerald-400 text-right font-bold">18%</span>
+              <span class="text-white font-bold">PE-HD Rigide Professionnel</span>
+              <div class="polymer-bar-track"><div class="polymer-bar-fill hd" style="width:15%"></div></div>
+              <span class="text-emerald-400 text-right font-bold">15 %</span>
             </div>
             <div class="polymer-bar-row">
               <span class="text-white font-bold">Verre Silico-Calcique Blanc</span>
-              <div class="polymer-bar-track"><div class="polymer-bar-fill glass" style="width:11%"></div></div>
-              <span class="text-slate-300 text-right font-bold">11%</span>
+              <div class="polymer-bar-track"><div class="polymer-bar-fill glass" style="width:15%"></div></div>
+              <span class="text-slate-300 text-right font-bold">15 %</span>
+            </div>
+            <div class="polymer-bar-row">
+              <span class="text-white font-bold">Polypropylène (PP) &amp; Films LDPE</span>
+              <div class="polymer-bar-track"><div class="polymer-bar-fill org" style="width:14%"></div></div>
+              <span class="text-cyberGreen text-right font-bold">14 %</span>
             </div>
             <div class="polymer-bar-row">
               <span class="text-white font-bold">Alliage Aluminium 3004/6061</span>
-              <div class="polymer-bar-track"><div class="polymer-bar-fill alu" style="width:8%"></div></div>
-              <span class="text-kemetGoldBright text-right font-bold">8%</span>
-            </div>
-            <div class="polymer-bar-row">
-              <span class="text-white font-bold">Fraction Fermentescible Organique</span>
-              <div class="polymer-bar-track"><div class="polymer-bar-fill org" style="width:6%"></div></div>
-              <span class="text-cyberGreen text-right font-bold">6%</span>
+              <div class="polymer-bar-track"><div class="polymer-bar-fill alu" style="width:6%"></div></div>
+              <span class="text-kemetGoldBright text-right font-bold">6 %</span>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 font-mono">
           <div class="p-3 bg-black/60 rounded-xl border border-cyberGreen/30 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-cyberGreen font-bold text-xs">PET Transparent Grade-A</span>
-              <span class="text-cyberGreen font-black text-sm">6,50 DH/kg</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-cyberGreen font-bold text-xs">PET Transparent Grade A</span>
+              <span class="text-cyberGreen font-black text-[11px]">Pureté &ge; 98 %</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-sans">Bouteilles eau/soda · Densité 1,38 g/cm³ · Fusion 260°C</p>
+            <p class="text-[10px] text-slate-400 font-sans">Bouteilles d'eau et sodas · Fusion ~260 °C · CO₂ évité : 1,82 kg CO₂e/kg</p>
           </div>
           <div class="p-3 bg-black/60 rounded-xl border border-emerald-500/30 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-emerald-400 font-bold text-xs">PE-HD Rigide Industriel</span>
-              <span class="text-emerald-400 font-black text-sm">7,20 DH/kg</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-emerald-400 font-bold text-xs">PE-HD Rigide Professionnel</span>
+              <span class="text-emerald-400 font-black text-[11px]">Balles &ge; 350 kg/m³</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-sans">Flacons détergents · Densité 0,95 g/cm³ · Fusion 135°C</p>
+            <p class="text-[10px] text-slate-400 font-sans">Flacons et bidons secs · Densité 0,95 g/cm³ · CO₂ évité : 1,54 kg CO₂e/kg</p>
           </div>
           <div class="p-3 bg-black/60 rounded-xl border border-kemetGold/40 space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-kemetGoldBright font-bold text-xs">Alliage Aluminium 3004/6061</span>
-              <span class="text-kemetGoldBright font-black text-sm">17,50 DH/kg</span>
+              <span class="text-kemetGoldBright font-black text-[11px]">Grade A Purifié</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-sans">Économie énergétique 95 % vs. aluminium primaire</p>
+            <p class="text-[10px] text-slate-400 font-sans">Énergie économisée : 95 % · CO₂ évité : 9,13 kg CO₂e/kg</p>
           </div>
           <div class="p-3 bg-black/60 rounded-xl border border-kemetGold/30 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-kemetGold font-bold text-xs">Carton Ondulé d'Emballage</span>
-              <span class="text-kemetGold font-black text-sm">0,95 DH/kg</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-kemetGold font-bold text-xs">Carton Ondulé &amp; Papier</span>
+              <span class="text-kemetGold font-black text-[11px]">Humidité &lt; 14 %</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-sans">Fibres cellulosiques · Humidité &lt; 14 % · 0,95 kg CO₂/kg</p>
+            <p class="text-[10px] text-slate-400 font-sans">Fibres cellulosiques sèches · CO₂ évité : 0,95 kg CO₂e/kg</p>
           </div>
           <div class="p-3 bg-black/60 rounded-xl border border-white/20 space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-white font-bold text-xs">Verre Silico-Calcique Blanc</span>
-              <span class="text-white font-black text-sm">1,80 DH/kg</span>
+              <span class="text-white font-black text-[11px]">Calcin 100 %</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-sans">Calcin 100 % recyclable · 0,67 kg CO₂/kg</p>
+            <p class="text-[10px] text-slate-400 font-sans">Récipients triés par couleur · CO₂ évité : 0,67 kg CO₂e/kg</p>
           </div>
           <div class="p-3 bg-black/60 rounded-xl border border-cyberGreen/20 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-cyberGreen font-bold text-xs">Fraction Fermentescible</span>
-              <span class="text-cyberGreen font-black text-sm">Substrat</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-cyberGreen font-bold text-xs">PP Rigide &amp; Films LDPE</span>
+              <span class="text-cyberGreen font-black text-[11px]">Filière Régénération</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-sans">Biométhanisation Kemet Loop · Digestat amendement sols</p>
+            <p class="text-[10px] text-slate-400 font-sans">Emballages tertiaires et films · CO₂ évité : 1,28 à 1,35 kg CO₂e/kg</p>
           </div>
         </div>
       </div>
@@ -790,9 +803,9 @@
             </svg>
           </div>
           <span class="gate-lock__badge">ACCÈS RESTREINT · ACCRÉDITATION REQUISE</span>
-          <h4 class="font-kemetTitle text-base font-bold text-white mb-1">Section B · Décomposition Polymérique</h4>
+          <h4 class="font-kemetTitle text-base font-bold text-white mb-1">Section B · Caractérisation Matière</h4>
           <p class="text-[11px] text-slate-400 font-sans leading-relaxed mb-3">
-            Les cours marché détaillés, les fiches techniques spectrales et les projections de valorisation par fraction sont réservés.
+            Les analyses granulaires par secteur B2B, les matrices de pureté et les référentiels détaillés de caractérisation matière sont réservés aux partenaires accrédités.
           </p>
           <button type="button" onclick="window.openAccreditModal()" class="btn btn-g w-full text-[10px] !py-2.5">
             Demander l'Accréditation 🔒
@@ -807,55 +820,55 @@
     <section id="section-c" class="protected-section is-locked reveal" data-gate="C">
       <div class="protected-section__content glass-panel g p-5 sm:p-8 lg:p-10 space-y-6">
         <div class="border-b border-white/10 pb-4">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section C · Souveraineté Digitale</span>
-          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Confidentialité, Cryptographie &amp; Conformité CNDP n° 09-08</h3>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section C · Intégrité &amp; Protection des Données</span>
+          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Confidentialité, Cryptographie &amp; Conformité Loi n° 09-08 (CNDP)</h3>
           <p class="text-xs sm:text-sm text-slate-300 font-sans mt-1 max-w-3xl">
-            Architecture à deux niveaux de notarisation, conforme aux exigences de la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP) et au secret industriel marocain.
+            Architecture à double niveau d'intégrité conçue dans le respect de la Loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel (CNDP) et du secret des affaires.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-5 bg-black/60 rounded-2xl border border-cyberGreen/30 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-cyberGreen font-mono font-bold text-sm uppercase">Niveau 1 · Registre Opératif</span>
+              <span class="text-cyberGreen font-mono font-bold text-sm uppercase">Niveau 1 · Registre Opérationnel</span>
               <span class="text-[9px] px-2 py-0.5 rounded bg-cyberGreen/10 text-cyberGreen border border-cyberGreen/30 font-mono">PRIVÉ</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Hyperledger Fabric v2.5</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Moteur Transactionnel Maat OS</h4>
             <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans">
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Consensus Raft · &gt; 2 000 TPS</span></li>
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Collections de Données Privées (PDC) pour pseudonymisation SHA-256</span></li>
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Module HSM matériel pour signature cryptographique</span></li>
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Piste d'audit immuable · 100 % des accès journalisés</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Cloisonnement logique strict des données par organisation partenaire</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Pseudonymisation par hachage SHA-256 des identifiants sensibles</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Chiffrement des communications TLS 1.3 et stockage sécurisé AES-256</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Audit trail immuable : 100 % des accès et pesées journalisés</span></li>
             </ul>
           </div>
 
           <div class="p-5 bg-black/60 rounded-2xl border border-kemetGold/40 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-kemetGoldBright font-mono font-bold text-sm uppercase">Niveau 2 · Ancrage Public</span>
+              <span class="text-kemetGoldBright font-mono font-bold text-sm uppercase">Niveau 2 · Ancrage Cryptographique</span>
               <span class="text-[9px] px-2 py-0.5 rounded bg-kemetGold/10 text-kemetGoldBright border border-kemetGold/30 font-mono">PUBLIC</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Bitcoin OpenTimestamps (OTS)</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Horodatage DLT &amp; Protocole OpenTimestamps</h4>
             <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans">
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Ancrage quotidien de la Racine de Merkle sur blockchain Bitcoin</span></li>
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>OP_RETURN · coût zéro de frais de réseau</span></li>
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Opposabilité légale &amp; fiscale internationale</span></li>
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Vérification indépendante sans tiers de confiance</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Calcul périodique de l'empreinte cumulée (Merkle Root SHA-256)</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Preuve mathématique d'antériorité et d'inaltérabilité via OpenTimestamps</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Zéro utilisation, détention ni transaction en crypto-monnaie</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Vérification indépendante par QR Code lors des audits ESG et ISO 14001</span></li>
             </ul>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="p-4 bg-black/60 rounded-xl border border-cyberGreen/20 space-y-2">
-            <div class="text-cyberGreen font-mono font-bold text-[11px] uppercase tracking-widest">Infrastructure Souveraine</div>
-            <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Serveurs physiques Tier-3/4 situés sur le territoire marocain (Casablanca, Rabat). Aucun transfert transfrontalier non autorisé.</p>
+            <div class="text-cyberGreen font-mono font-bold text-[11px] uppercase tracking-widest">Cloisonnement &amp; Sécurité</div>
+            <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Isolation stricte des espaces clients, sauvegardes chiffrées redondantes et contrôle d'accès granulaire supervisé par la Control Tower.</p>
           </div>
           <div class="p-4 bg-black/60 rounded-xl border border-kemetGold/30 space-y-2">
-            <div class="text-kemetGoldBright font-mono font-bold text-[11px] uppercase tracking-widest">Pseudonymisation PDC</div>
-            <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Raisons sociales des hôtels et identités opérateurs protégées par hachage SHA-256. Empêche l'espionnage concurrentiel.</p>
+            <div class="text-kemetGoldBright font-mono font-bold text-[11px] uppercase tracking-widest">Pseudonymisation SHA-256</div>
+            <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Raisons sociales des organisations B2B et identités des opérateurs protégées par empreintes cryptographiques afin de prévenir toute exposition concurrentielle.</p>
           </div>
           <div class="p-4 bg-black/60 rounded-xl border border-white/20 space-y-2">
-            <div class="text-white font-mono font-bold text-[11px] uppercase tracking-widest">Conformité CNDP</div>
-            <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Déclaration CNDP active. Registre de traitement documenté. Droit d'accès, de rectification et de portabilité garantis.</p>
+            <div class="text-white font-mono font-bold text-[11px] uppercase tracking-widest">Conformité Loi n° 09-08</div>
+            <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Architecture conçue selon le principe de minimisation des données dès la conception, registre interne des traitements documenté et garantie des droits d'accès et de rectification.</p>
           </div>
         </div>
       </div>
@@ -872,7 +885,7 @@
           <span class="gate-lock__badge">ACCÈS RESTREINT · ACCRÉDITATION REQUISE</span>
           <h4 class="font-kemetTitle text-base font-bold text-white mb-1">Section C · Cryptographie &amp; Conformité</h4>
           <p class="text-[11px] text-slate-400 font-sans leading-relaxed mb-3">
-            Les schémas d'architecture cryptographique, les configurations HSM et les journaux d'audit sont réservés aux auditeurs accrédités.
+            Les schémas d'architecture cryptographique, les protocoles de scellement DLT et les journaux d'audit sont réservés aux auditeurs accrédités.
           </p>
           <button type="button" onclick="window.openAccreditModal()" class="btn btn-g w-full text-[10px] !py-2.5">
             Demander l'Accréditation 🔒
@@ -887,53 +900,53 @@
     <section id="section-d" class="protected-section is-locked reveal" data-gate="D">
       <div class="protected-section__content glass-panel g p-5 sm:p-8 lg:p-10 space-y-6">
         <div class="border-b border-white/10 pb-4">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section D · Monétisation des Datasets Stratégiques</span>
-          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Modèle B2B &amp; B2G · Analyses Corporate</h3>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Section D · Perspectives Analytiques (Horizon Phase 3)</span>
+          <h3 class="font-kemetTitle text-xl sm:text-3xl font-black text-white mt-1">Trois Axes de Valorisation Analytique · B2B &amp; B2G</h3>
           <p class="text-xs sm:text-sm text-slate-300 font-sans mt-1 max-w-3xl">
-            Quatre canaux de monétisation des jeux de données consolidés. Chaque flux est structurellement scalable et adossé à des contrats-cadres pluriannuels.
+            Au-delà du pilotage opérationnel quotidien de PurKemet, la consolidation statistique du Maat Data Lake ouvre trois perspectives structurées de valorisation analytique à horizon Phase 3.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="dataset-card space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-cyberGreen font-mono font-bold text-[11px] uppercase tracking-widest">B2B · FMCG</span>
-              <span class="text-[9px] px-2 py-0.5 rounded bg-cyberGreen/10 text-cyberGreen border border-cyberGreen/30 font-mono">API</span>
+              <span class="text-cyberGreen font-mono font-bold text-[11px] uppercase tracking-widest">B2B · RSE &amp; SCOPE 3</span>
+              <span class="text-[9px] px-2 py-0.5 rounded bg-cyberGreen/10 text-cyberGreen border border-cyberGreen/30 font-mono">AUDIT</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Analyses Corporate</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Rapports Sectoriels &amp; Bilans Scope 3 / MACF</h4>
             <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-              Vente d'API et de jeux de données de consommation aux multinationales du packaging pour les obligations de <strong class="text-white">Responsabilité Élargie du Producteur (REP)</strong> et les rapports CSRD.
+              Édition de synthèses sectorielles agrégées et de bilans certifiés d'émissions évitées destinés aux organisations partenaires, donneurs d'ordre industriels et exportateurs soumis aux exigences RSE, ISO 14001 et mécanismes d'ajustement carbone aux frontières (MACF).
             </p>
-            <div class="pt-2 border-t border-white/10 text-[10px] font-mono text-cyberGreen">Marges &gt; 95 %</div>
+            <div class="pt-2 border-t border-white/10 text-[10px] font-mono text-cyberGreen">Traçabilité vérifiable · Scope 3</div>
           </div>
 
           <div class="dataset-card space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-kemetGoldBright font-mono font-bold text-[11px] uppercase tracking-widest">B2B · IA</span>
-              <span class="text-[9px] px-2 py-0.5 rounded bg-kemetGold/10 text-kemetGoldBright border border-kemetGold/30 font-mono">NIR</span>
+              <span class="text-kemetGoldBright font-mono font-bold text-[11px] uppercase tracking-widest">LOGISTIQUE &amp; R&amp;D</span>
+              <span class="text-[9px] px-2 py-0.5 rounded bg-kemetGold/10 text-kemetGoldBright border border-kemetGold/30 font-mono">PHASE 3</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Africa-Polymer-Dataset</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Optimisation Prédictive &amp; Référentiels R&amp;D</h4>
             <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-              Base continentale de signatures optiques et spectrales NIR utilisée pour entraîner les modèles de vision par ordinateur (YOLOv8 / Swin Transformer) des futurs hubs K-MEH-20.
+              Modélisation prédictive des fréquences d'enlèvement et des tournées logistiques dans Maat OS, et constitution progressive du référentiel empirique <strong class="text-white">Africa-Polymer-Dataset</strong> au service de l'ingénierie industrielle de Phase 3 (K-MEH-20).
             </p>
-            <div class="pt-2 border-t border-white/10 text-[10px] font-mono text-kemetGoldBright">Licence par siège + API</div>
+            <div class="pt-2 border-t border-white/10 text-[10px] font-mono text-kemetGoldBright">Planification dynamique · R&amp;D Phase 3</div>
           </div>
 
           <div class="dataset-card space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-white font-mono font-bold text-[11px] uppercase tracking-widest">B2G · État</span>
+              <span class="text-white font-mono font-bold text-[11px] uppercase tracking-widest">B2G · TERRITOIRES</span>
               <span class="text-[9px] px-2 py-0.5 rounded bg-white/10 text-white border border-white/20 font-mono">LECTURE SEULE</span>
             </div>
-            <h4 class="text-white font-bold text-sm font-sans">Portail de Conformité</h4>
+            <h4 class="text-white font-bold text-sm font-sans">Observatoire Statistique Territorial (Loi n° 28-00)</h4>
             <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-              Accès inspectionnel en lecture seule pour la <strong class="text-white">Wilaya de Marrakech-Safi</strong> et la <strong class="text-white">Direction Générale des Impôts (DGI)</strong> pour la vérification de la Loi n° 28-00 et la défiscalisation des grands producteurs.
+              Partage d'indicateurs statistiques agrégés et anonymisés en lecture seule avec les autorités régionales et collectivités territoriales (<strong class="text-white">Wilaya, communes</strong>) pour le suivi du détournement d'enfouissement et des objectifs de la Loi n° 28-00.
             </p>
-            <div class="pt-2 border-t border-white/10 text-[10px] font-mono text-white">Contrat-cadre pluriannuel</div>
+            <div class="pt-2 border-t border-white/10 text-[10px] font-mono text-white">Coopération institutionnelle</div>
           </div>
         </div>
 
         <div class="p-4 bg-black/70 rounded-xl border border-kemetGold/40 text-xs text-slate-300 font-sans leading-relaxed">
-          <strong class="text-kemetGoldBright font-mono">Projection financière · 2026-2050 :</strong> quatre canaux de revenus hybrides, adossés à un actif industriel protégé par dépôt OMPIC et à un marché continental de <strong class="text-white">100+ hubs K-MEH-20 d'ici 2050</strong>. Le Data Lake constitue le <strong class="text-cyberGreen">moteur de monétisation récurrente</strong> de l'écosystème Illusion Kemet.
+          <strong class="text-kemetGoldBright font-mono">Perspective analytique · Horizon Phase 3 :</strong> ces trois axes constituent des perspectives de valorisation additionnelle à long terme de l'écosystème <strong class="text-white">Industrial Illusion</strong>, développées sur la base des flux opérationnels scellés dans le Maat Data Lake, en complément prudent du cœur d'activité logistique B2B de <strong class="text-cyberGreen">PurKemet</strong>.
         </div>
       </div>
 
@@ -947,9 +960,9 @@
             </svg>
           </div>
           <span class="gate-lock__badge">ACCÈS RESTREINT · ACCRÉDITATION REQUISE</span>
-          <h4 class="font-kemetTitle text-base font-bold text-white mb-1">Section D · Monétisation B2B / B2G</h4>
+          <h4 class="font-kemetTitle text-base font-bold text-white mb-1">Section D · Perspectives Analytiques</h4>
           <p class="text-[11px] text-slate-400 font-sans leading-relaxed mb-3">
-            Les grilles tarifaires, contrats-cadres et projections financières détaillées sont réservés aux partenaires institutionnels sous NDA.
+            Les méthodologies d'agrégation sectorielle et les protocoles d'échange institutionnel sont réservés aux partenaires accrédités sous accord de confidentialité (NDA).
           </p>
           <button type="button" onclick="window.openAccreditModal()" class="btn btn-g w-full text-[10px] !py-2.5">
             Demander l'Accréditation 🔒
@@ -960,25 +973,25 @@
 
     <div class="animated-divider" aria-hidden="true"></div>
 
-    <!-- CTA SERIES A -->
+    <!-- CTA INSTITUTIONNEL & VIRTUAL DATA ROOM -->
     <section class="glass-panel g p-5 sm:p-8 lg:p-12 space-y-6 reveal">
       <div class="max-w-3xl mx-auto text-center space-y-3">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Series A · Round d'Investissement Institutionnel</span>
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Partenariats Institutionnels, Audit ESG &amp; Virtual Data Room</span>
         <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">
-          Le Data Lake : L'Actif Analytique du Round Institutionnel
+          Le Maat Data Lake : Socle de Transparence Industrielle et Territoriale
         </h3>
         <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-          Le Maat Data Lake combine la <strong class="text-white">valeur immuable d'un registre notarié</strong> et la <strong class="text-white">monétisation scalable d'une plateforme Big Data</strong>. Les dossiers financiers et techniques complets — 170+ documents — sont accessibles en Virtual Data Room après accréditation et signature NDA.
+          Le Maat Data Lake associe la <strong class="text-white">rigueur probatoire d'un registre scellé par empreinte cryptographique DLT</strong> à une <strong class="text-white">architecture analytique évolutive</strong> au service de l'économie circulaire marocaine. La documentation méthodologique et technique détaillée est consultable en <strong class="text-white">Virtual Data Room</strong> après validation d'accréditation et signature préalable d'un accord de confidentialité (NDA).
         </p>
       </div>
 
       <div class="max-w-3xl mx-auto p-4 sm:p-5 bg-black/60 rounded-2xl border border-kemetGold/40 space-y-2.5">
         <div class="flex items-center gap-2 font-mono">
           <span class="w-2 h-2 rounded-full bg-kemetGoldBright animate-pulse"></span>
-          <span class="text-kemetGoldBright font-bold uppercase text-[11px] tracking-widest">Round Institutionnel · Ouverture Imminente</span>
+          <span class="text-kemetGoldBright font-bold uppercase text-[11px] tracking-widest">Accès Institutionnel &amp; Due Diligence Technique</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-          Dans le cadre de la réalisation des <strong class="text-white">premiers hubs territoriaux K-MEH-20</strong>, Industrial Illusion SARL anticipe l'ouverture imminente d'un <strong class="text-white">round institutionnel</strong> réservé aux fonds d'infrastructure, banques de développement (CDG, AMDIE, Attijariwafa Bank) et investisseurs qualifiés.
+          <strong class="text-white">Industrial Illusion SARL</strong> met à disposition des autorités territoriales, auditeurs environnementaux (ISO 14001, RSE, Clef Verte, Travelife), partenaires industriels et investisseurs qualifiés un espace documentaire sécurisé permettant de vérifier nos protocoles de traçabilité (<strong class="text-white">SOP-MAT-01</strong>) et notre trajectoire de déploiement régional.
         </p>
       </div>
 
@@ -987,12 +1000,12 @@
           Demander l'Accès Virtual Data Room (NDA) 🔒
         </button>
         <a href="purkemet.html" class="btn btn-au w-full sm:w-auto text-xs !py-3.5 px-8">
-          Explorer le Service B2B PurKemet →
+          Explorer le Service PurKemet B2B →
         </a>
       </div>
 
       <p class="text-[10px] text-slate-500 font-mono max-w-xl mx-auto text-center">
-        Accès strictement restreint aux investisseurs qualifiés, institutions publiques et directions régionales. Toute demande est soumise à vérification d'éligibilité et signature NDA préalable.
+        Accès strictement restreint aux organisations partenaires, institutions publiques, auditeurs et investisseurs qualifiés. Toute demande est soumise à vérification d'éligibilité et signature préalable d'un accord de confidentialité (NDA).
       </p>
     </section>
 
@@ -1000,8 +1013,8 @@
 
   <footer class="border-t border-white/10 py-6 sm:py-8 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2 font-mono">
-      <p>© <span id="year">2026</span> Industrial Illusion SARL — Deep Tech Systems · Éditeur de logiciels industriels souverains. Tous droits réservés.</p>
-      <p class="text-[9px] sm:text-[10px]">Siège social : Préfecture de Marrakech, Région Marrakech-Safi, Royaume du Maroc · Conforme Loi CNDP n° 09-08 &amp; Loi n° 28-00</p>
+      <p>© <span id="year">2026</span> Industrial Illusion SARL — Deep Tech Systems · Opérateur de valorisation industrielle B2B &amp; éditeur de systèmes souverains. Tous droits réservés.</p>
+      <p class="text-[9px] sm:text-[10px]">Siège social : Préfecture de Marrakech, Région Marrakech-Safi, Royaume du Maroc · Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP)</p>
       <p class="text-[9px] sm:text-[10px] text-slate-600">K-MEH-20 · Maat OS · PurKemet B2B · Maat Data Lake — Propriété intellectuelle exclusive de la société.</p>
     </div>
   </footer>
@@ -1012,20 +1025,20 @@
       <button type="button" onclick="window.closeAccreditModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white text-xl font-bold w-11 h-11 flex items-center justify-center" aria-label="Fermer">×</button>
 
       <div class="border-b border-white/10 pb-2">
-        <span class="lbl au">Dossier Restreint · Data Lake</span>
+        <span class="lbl au">Dossier Restreint · Maat Data Lake</span>
         <h3 class="font-kemetTitle text-sm sm:text-base font-bold text-white mt-1">Demande d'Accréditation Institutionnelle</h3>
-        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Réservé aux FMCG, auditeurs ESG accrédités, investisseurs qualifiés et institutions publiques. Examen sous 48h par la Control Tower.</p>
+        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Réservé aux partenaires industriels, auditeurs ESG accrédités, investisseurs qualifiés et institutions publiques. Examen sous 48 h par la Control Tower.</p>
       </div>
 
       <form id="accreditForm" onsubmit="window.handleAccreditSubmit(event)" class="space-y-2.5 sm:space-y-3" novalidate>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="lbl block mb-1" for="ac_name">Nom &amp; Prénom *</label>
-            <input id="ac_name" type="text" name="full_name" required autocomplete="name" placeholder="ex: Mehdi Benjelloun" class="inp">
+            <input id="ac_name" type="text" name="full_name" required autocomplete="name" placeholder="ex. : Mehdi Benjelloun" class="inp">
           </div>
           <div>
             <label class="lbl block mb-1" for="ac_org">Organisation / Institution *</label>
-            <input id="ac_org" type="text" name="organization" required autocomplete="organization" placeholder="ex: Fonds Souverain / FMCG / Wilaya" class="inp">
+            <input id="ac_org" type="text" name="organization" required autocomplete="organization" placeholder="ex. : Groupe Industriel / Institution / Wilaya" class="inp">
           </div>
         </div>
 
@@ -1033,11 +1046,11 @@
           <div>
             <label class="lbl block mb-1" for="ac_cat">Catégorie *</label>
             <select id="ac_cat" name="category" required class="inp">
-              <option value="FMCG_CORPORATE">Multinationale FMCG / Packaging</option>
-              <option value="ESG_AUDITOR">Auditeur ESG / Clef Verte / Travelife</option>
-              <option value="INVESTOR">Fonds d'Investissement / VC</option>
-              <option value="PUBLIC_INSTITUTION">Institution Publique (Wilaya / DGI)</option>
-              <option value="RESEARCHER">Chercheur / Laboratoire</option>
+              <option value="FMCG_CORPORATE">Industriel / Grand Compte / Packaging</option>
+              <option value="ESG_AUDITOR">Auditeur ESG / ISO 14001 / Clef Verte / Travelife</option>
+              <option value="INVESTOR">Fonds d'Investissement / Institution Financière</option>
+              <option value="PUBLIC_INSTITUTION">Institution Publique (Wilaya / CRI / Collectivité)</option>
+              <option value="RESEARCHER">Chercheur / Université / Laboratoire</option>
               <option value="OTHER">Autre</option>
             </select>
           </div>
@@ -1048,19 +1061,19 @@
         </div>
 
         <div>
-          <label class="lbl block mb-1" for="ac_email">Email Professionnel *</label>
+          <label class="lbl block mb-1" for="ac_email">E-mail Professionnel *</label>
           <input id="ac_email" type="email" name="email" required autocomplete="email" placeholder="m.benjelloun@institution.ma" class="inp">
         </div>
 
         <div>
           <label class="lbl block mb-1" for="ac_motivation">Motif de la Demande d'Accès *</label>
-          <textarea id="ac_motivation" name="motivation" required placeholder="Précisez le cadre d'évaluation (due diligence, audit REP, recherche, conformité Loi 28-00...)" class="inp h-16"></textarea>
+          <textarea id="ac_motivation" name="motivation" required placeholder="Précisez le cadre d'évaluation (due diligence, audit ESG/ISO 14001, recherche, suivi Loi n° 28-00...)" class="inp h-16"></textarea>
         </div>
 
         <div class="p-2.5 bg-black/60 rounded-xl border border-white/10 text-[10px] text-slate-400 space-y-1 font-sans">
           <label class="flex items-start gap-2 cursor-pointer">
             <input type="checkbox" id="ac_nda" name="nda_agreement" required class="mt-1 w-4 h-4 shrink-0 rounded border-white/20 text-cyberGreen focus:ring-0">
-            <span class="leading-relaxed">Je confirme agir au nom de mon institution et accepte la signature préalable d'un accord de non-divulgation (NDA) avant ouverture des accès techniques.</span>
+            <span class="leading-relaxed">Je confirme agir au nom de mon institution et accepte la signature préalable d'un accord de confidentialité (NDA) avant ouverture des accès techniques.</span>
           </label>
         </div>
 
@@ -1069,13 +1082,13 @@
         </button>
 
         <p class="text-[9px] text-slate-500 leading-relaxed text-center font-sans">
-          Conformité stricte Loi CNDP n° 09-08. Journalisation complète des accès. Traitement confidentiel par la Direction Générale.
+          Conforme à la Loi n° 09-08 (CNDP). Journalisation complète des accès (audit trail). Traitement confidentiel par la Direction Générale.
         </p>
       </form>
     </div>
   </div>
 
-  <!-- MODAL CONNEXION (Token + bouton Super-Admin) -->
+  <!-- MODAL CONNEXION INSTITUTIONNELLE -->
   <div id="loginModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[70] hidden items-center justify-center p-3.5 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Connexion Terminal Analytique">
     <div class="glass-panel g max-w-md w-full p-4 sm:p-6 space-y-3.5 text-left font-mono text-xs relative my-6 sm:my-8">
       <button type="button" onclick="window.closeLoginModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white text-xl font-bold w-11 h-11 flex items-center justify-center" aria-label="Fermer">×</button>
@@ -1083,12 +1096,12 @@
       <div class="border-b border-white/10 pb-2">
         <span class="lbl au">Terminal Analytique Sécurisé</span>
         <h3 class="font-kemetTitle text-sm sm:text-base font-bold text-white mt-1">Connexion Institutionnelle</h3>
-        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Le token d'accès vous est communiqué après signature du NDA et validation d'éligibilité par la Control Tower.</p>
+        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Votre clé d'accès institutionnelle vous est communiquée après signature préalable de l'accord de confidentialité (NDA) et validation par la Control Tower.</p>
       </div>
 
       <form id="loginForm" onsubmit="window.handleLoginSubmit(event)" class="space-y-2.5 sm:space-y-3" novalidate>
         <div>
-          <label class="lbl block mb-1" for="lg_token">Token d'Accès Institutionnel *</label>
+          <label class="lbl block mb-1" for="lg_token">Clé d'Accès Institutionnelle *</label>
           <input id="lg_token" type="text" name="token" required autocomplete="off" placeholder="MAAT-LK-XXXX-XXXX" class="inp tracking-widest font-mono uppercase">
         </div>
 
@@ -1102,7 +1115,7 @@
         </div>
 
         <button type="button" onclick="window.closeLoginModal(); window.openAdminLoginModal();" class="btn btn-au w-full !py-2.5 font-bold">
-          👑 Connexion Super-Admin (Email / Mot de passe)
+          👑 Connexion Super-Admin (E-mail / Mot de passe)
         </button>
 
         <div class="relative flex items-center justify-center py-1">
@@ -1115,13 +1128,13 @@
         </button>
 
         <p class="text-[9px] text-slate-500 leading-relaxed text-center font-sans">
-          Conformité Loi CNDP n° 09-08. Aucun transfert transfrontalier non autorisé. Tentatives d'accès non autorisées journalisées.
+          Conforme à la Loi n° 09-08 (CNDP). Protection stricte des accès et journalisation complète des tentatives de connexion.
         </p>
       </form>
     </div>
   </div>
 
-  <!-- MODAL SUPER-ADMIN (nouvelle voie) -->
+  <!-- MODAL SUPER-ADMIN -->
   <div id="adminLoginModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[70] hidden items-center justify-center p-3.5 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Connexion Super-Admin">
     <div class="glass-panel g max-w-md w-full p-4 sm:p-6 space-y-3.5 text-left font-mono text-xs relative my-6 sm:my-8">
       <button type="button" onclick="window.closeAdminLoginModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white text-xl font-bold w-11 h-11 flex items-center justify-center" aria-label="Fermer">×</button>
@@ -1129,12 +1142,12 @@
       <div class="border-b border-white/10 pb-2">
         <span class="lbl au">Control Tower · Direction Générale</span>
         <h3 class="font-kemetTitle text-sm sm:text-base font-bold text-white mt-1">Connexion Super-Admin</h3>
-        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Accès réservé à Roberto Passarella &amp; Direction. Authentification Supabase Auth native.</p>
+        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Accès réservé à Roberto Passarella &amp; Direction Générale. Authentification Supabase Auth native.</p>
       </div>
 
       <form id="adminLoginForm" onsubmit="window.handleAdminLogin(event)" class="space-y-2.5 sm:space-y-3" novalidate>
         <div>
-          <label class="lbl block mb-1" for="adm_email">Email Super-Admin *</label>
+          <label class="lbl block mb-1" for="adm_email">E-mail Super-Admin *</label>
           <input id="adm_email" type="email" name="email" required autocomplete="username" placeholder="admin@industrialillusion.ma" class="inp">
         </div>
         <div>
@@ -1197,6 +1210,23 @@
     }
     window.ensureInit = function () { getSB(); };
 
+    /* RESET LOGIN FLAGS & BOUTON CONNEXION MULTI-CLIC */
+    function resetLoginFlags() {
+      window.__loginModalOpen = false;
+      window.__isLoginOpen = false;
+      window.__loginOpening = false;
+      if (window.Maat) {
+        window.Maat.__loginModalOpen = false;
+        window.Maat.isLoginOpen = false;
+      }
+      document.body.style.overflow = '';
+      var b = document.getElementById('loginBtn');
+      if (b) {
+        b.disabled = false;
+        b.style.pointerEvents = 'auto';
+      }
+    }
+
     /* MODAL HELPERS */
     function openModal(id) {
       var m = document.getElementById(id);
@@ -1210,14 +1240,14 @@
       var m = document.getElementById(id);
       if (!m) return;
       m.classList.add('hidden'); m.classList.remove('flex');
-      document.body.style.overflow = '';
+      resetLoginFlags();
     }
 
     window.openAccreditModal = function () { openModal('accreditModal'); };
     window.closeAccreditModal = function () { closeModal('accreditModal'); };
-    window.openLoginModal = function () { openModal('loginModal'); };
+    window.openLoginModal = function () { resetLoginFlags(); openModal('loginModal'); };
     window.closeLoginModal = function () { closeModal('loginModal'); };
-    window.openAdminLoginModal = function () { openModal('adminLoginModal'); };
+    window.openAdminLoginModal = function () { resetLoginFlags(); openModal('adminLoginModal'); };
     window.closeAdminLoginModal = function () { closeModal('adminLoginModal'); };
 
     document.addEventListener('keydown', function (e) {
@@ -1225,6 +1255,13 @@
         window.closeAccreditModal();
         window.closeLoginModal();
         window.closeAdminLoginModal();
+        var um = document.getElementById('universalLoginModal');
+        if (um && !um.classList.contains('hidden')) {
+          um.classList.add('hidden');
+          um.classList.remove('flex');
+          um.style.display = 'none';
+          resetLoginFlags();
+        }
       }
     });
     document.addEventListener('click', function (e) {
@@ -1269,7 +1306,7 @@
       return false;
     }
 
-    /* VÉRIFICATION TOKEN (RPC SECURITY DEFINER · fallback direct query) */
+    /* VÉRIFICATION CLÉ D'ACCÈS (RPC SECURITY DEFINER · fallback direct query) */
     async function verifyAccessToken(token) {
       var sb = getSB();
       if (!sb) return { ok: false, reason: 'SERVICE_UNAVAILABLE' };
@@ -1323,7 +1360,7 @@
         'box-shadow:0 8px 25px rgba(0,255,163,0.35);';
       badge.textContent = source === 'admin_session'
         ? 'SESSION ADMIN · ACCÈS TOTAL'
-        : 'TOKEN VALIDE · ACCÈS DÉBLOQUÉ';
+        : 'CLÉ VALIDE · ACCÈS DÉBLOQUÉ';
       document.body.appendChild(badge);
       if (window.Maat && window.Maat.buzz) window.Maat.buzz(60);
       toast('Terminal analytique déverrouillé.', 'ok');
@@ -1358,7 +1395,7 @@
           '<span class="ticker-item__dot"></span>' +
           '<span class="ticker-item__hash">NODE · HUB-MARRAKECH-01</span>' +
           '<span style="color:#00FFA3;font-weight:800;">[STATUS: ONLINE]</span>' +
-          '<span style="color:#94A3B8;">' + (msg || '— En attente des premières notarisations…') + '</span>' +
+          '<span style="color:#94A3B8;">' + (msg || '— En attente des premiers scellements…') + '</span>' +
         '</div>';
       var st = document.getElementById('tickerStatus');
       if (st) st.textContent = 'STANDBY';
@@ -1376,12 +1413,12 @@
       var polymer = row.polymer_type || row.polymer || row.material || 'Matière';
       var p1 = row.p1_kg != null ? Number(row.p1_kg) : (row.weight_kg != null ? Number(row.weight_kg) : null);
       var p2 = row.p2_kg != null ? Number(row.p2_kg) : null;
-      var isGold = (row.status || '').toUpperCase() === 'NOTARIZED' || row.notarized === true;
-      var statusLabel = isGold ? 'NOTARIZED' : 'ANCHORED';
+      var isGold = (row.status || '').toUpperCase() === 'CERTIFIED' || Boolean(row.tx_hash || row.block_hash);
+      var statusLabel = 'ANCHORED';
 
       var weightStr = '';
-      if (p1 != null && p2 != null) weightStr = 'P1: ' + p1.toFixed(1) + ' kg · P2: ' + p2.toFixed(1) + ' kg';
-      else if (p1 != null) weightStr = p1.toFixed(1) + ' kg';
+      if (p1 != null && p2 != null) weightStr = 'P1 : ' + p1.toFixed(1).replace('.', ',') + ' kg · P2 : ' + p2.toFixed(1).replace('.', ',') + ' kg';
+      else if (p1 != null) weightStr = p1.toFixed(1).replace('.', ',') + ' kg';
       else weightStr = '—';
 
       return (
@@ -1409,7 +1446,7 @@
           .limit(8);
 
         if (res.error) { tickerStandby(track, '— Table collections inaccessible'); return; }
-        if (!res.data || res.data.length === 0) { tickerStandby(track, '— Aucune notarisation enregistrée'); return; }
+        if (!res.data || res.data.length === 0) { tickerStandby(track, '— Aucun scellement enregistré'); return; }
 
         var html = res.data.map(buildTickerItemFromRow).join('');
         track.classList.remove('is-empty');
@@ -1453,7 +1490,7 @@
 
       setKPIStatus('kpi-tonnage-status', '▲ Synchronisé', '#00FFA3');
       setKPIStatus('kpi-co2-status', '▲ Synchronisé', '#00FFA3');
-      setKPIStatus('kpi-dataset-status', dataset > 0 ? '▲ Synchronisé' : '— Aucune signature', dataset > 0 ? '#E8C86A' : '#64748B');
+      setKPIStatus('kpi-dataset-status', dataset > 0 ? '▲ Synchronisé' : '— Programme Phase 3', dataset > 0 ? '#E8C86A' : '#64748B');
       setKPIStatus('kpi-tx-status', '▲ Synchronisé', '#E8C86A');
 
       var dot = document.getElementById('kpiSyncDot');
@@ -1471,7 +1508,7 @@
           .eq('status', 'ANCHORED');
 
         if (res.error) { setKPIsEmpty('Table collections inaccessible'); return; }
-        if (!res.data || res.data.length === 0) { setKPIsEmpty('Aucune donnée notarisée'); return; }
+        if (!res.data || res.data.length === 0) { setKPIsEmpty('Aucune donnée scellée'); return; }
 
         var tonnage = 0, co2 = 0, dataset = 0, tx = 0;
         for (var i = 0; i < res.data.length; i++) {
@@ -1482,8 +1519,8 @@
           var c = Number(row.co2_saved_kg);
           if (!isFinite(c) || c <= 0) c = w * 3.5;
           co2 += c;
-          var nir = Number(row.nir_signatures || 0);
-          if (isFinite(nir) && nir > 0) dataset += nir;
+          var sampleCount = Number(row['nir_signatures'] || 0);
+          if (isFinite(sampleCount) && sampleCount > 0) dataset += sampleCount;
           tx += 1;
         }
         syncKPIsOK(tonnage, co2, dataset, tx);
@@ -1493,7 +1530,7 @@
       }
     }
 
-    /* FORM · ACCRÉDITATION */
+    /* FORM · ACCRÉDITATION (avec double parachute market_study_leads -> field_notes) */
     window.handleAccreditSubmit = async function (e) {
       e.preventDefault();
       var form = e.target;
@@ -1520,28 +1557,58 @@
       }
       if (!payload.nda_accepted) {
         btn.disabled = false; btn.textContent = original;
-        return toast('Veuillez accepter l\'accord de non-divulgation (NDA).', 'warn');
+        return toast('Veuillez accepter l\'accord de confidentialité (NDA).', 'warn');
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
         btn.disabled = false; btn.textContent = original;
-        return toast('Adresse email invalide.', 'warn');
+        return toast('Adresse e-mail invalide.', 'warn');
       }
 
       var sb = getSB();
       if (!sb) {
         btn.disabled = false; btn.textContent = original;
-        return toast('Service Supabase indisponible.', 'err');
+        return toast('Service temporairement indisponible.', 'err');
       }
 
+      var saved = false;
       try {
         var r = await sb.from('datalake_access_requests').insert([payload]);
-        if (r.error) {
-          console.error('[MAAT] insert error:', r.error);
-          btn.disabled = false; btn.textContent = original;
-          return toast('Transmission impossible. Vérifiez la migration SQL.', 'err');
+        if (!r.error) {
+          saved = true;
+        } else {
+          console.warn('[MAAT] datalake_access_requests fallback 1:', r.error.message);
         }
+      } catch (err1) {
+        console.warn('[MAAT] datalake_access_requests exception:', err1);
+      }
 
-        toast('Demande transmise à la Direction. Examen sous 48h par la Control Tower.', 'ok');
+      if (!saved) {
+        try {
+          var r2 = await sb.from('market_study_leads').insert([{
+            full_name: payload.full_name,
+            organization: payload.organization,
+            role_title: payload.category + ' [DATALAKE ACCREDITATION]',
+            email: payload.email,
+            phone: payload.phone
+          }]);
+          if (!r2.error) saved = true;
+        } catch (err2) {}
+      }
+
+      if (!saved) {
+        try {
+          var r3 = await sb.from('field_notes').insert([{
+            note_type: 'GENERAL',
+            content: 'ACCRÉDITATION DATA LAKE : ' + payload.full_name + ' (' + payload.organization + ' / ' + payload.category + ') - E-mail: ' + payload.email + ' - Tél: ' + payload.phone + ' - Motif: ' + payload.motivation,
+            operator_email: payload.email,
+            gps_location: null
+          }]);
+          if (!r3.error) saved = true;
+        } catch (err3) {}
+      }
+
+      if (saved) {
+        toast('Demande transmise à la Direction Générale. Examen sous 48 h par la Control Tower.', 'ok');
         if (window.Maat && window.Maat.buzz) window.Maat.buzz(80);
         form.reset();
         btn.textContent = '✓ Demande Enregistrée';
@@ -1550,14 +1617,14 @@
           btn.textContent = original;
           btn.disabled = false;
         }, 2400);
-      } catch (e) {
-        console.error('[MAAT] insert exception', e);
-        btn.disabled = false; btn.textContent = original;
-        toast('Erreur inattendue.', 'err');
+      } else {
+        btn.disabled = false;
+        btn.textContent = original;
+        toast('Transmission momentanément indisponible. Veuillez réessayer.', 'err');
       }
     };
 
-    /* FORM · TOKEN */
+    /* FORM · CLÉ D'ACCÈS */
     window.handleLoginSubmit = async function (e) {
       e.preventDefault();
       var form = e.target;
@@ -1565,7 +1632,7 @@
       var original = btn.textContent;
       var token = String(new FormData(form).get('token') || '').trim().toUpperCase();
 
-      if (!token) return toast('Veuillez saisir un token d\'accès.', 'warn');
+      if (!token) return toast('Veuillez saisir votre clé d\'accès institutionnelle.', 'warn');
 
       btn.disabled = true;
       btn.textContent = 'Vérification cryptographique…';
@@ -1585,7 +1652,7 @@
       } else {
         btn.disabled = false;
         btn.textContent = original;
-        if (res.reason === 'INVALID_TOKEN') toast('Token invalide ou non approuvé. Demande d\'accréditation requise.', 'err');
+        if (res.reason === 'INVALID_TOKEN') toast('Clé d\'accès invalide ou non approuvée. Demande d\'accréditation requise.', 'err');
         else if (res.reason === 'SERVICE_UNAVAILABLE') toast('Service d\'authentification indisponible.', 'err');
         else toast('Vérification impossible. Contactez la Control Tower.', 'err');
       }
@@ -1599,10 +1666,10 @@
       var email = String(document.getElementById('adm_email').value || '').trim().toLowerCase();
       var password = String(document.getElementById('adm_password').value || '');
 
-      if (!email || !password) return toast('Email et mot de passe requis.', 'warn');
+      if (!email || !password) return toast('E-mail et mot de passe requis.', 'warn');
 
       var sb = getSB();
-      if (!sb) return toast('Service Supabase indisponible.', 'err');
+      if (!sb) return toast('Service d\'authentification indisponible.', 'err');
 
       btn.disabled = true;
       btn.textContent = 'Authentification en cours…';
@@ -1617,7 +1684,7 @@
         if (!isAdminUser(res.data.user)) {
           await sb.auth.signOut();
           btn.disabled = false; btn.textContent = original;
-          return toast('Ce compte n\'a pas les privilèges Super-Admin.', 'err');
+          return toast('Ce compte ne dispose pas des privilèges Super-Admin.', 'err');
         }
 
         window.closeAdminLoginModal();
@@ -1632,22 +1699,11 @@
       }
     };
 
-    /* LOGIN UNIVERSEL (header) */
-    (function () {
-      function resetLoginFlags() {
-        window.__loginModalOpen = false;
-        window.__isLoginOpen = false;
-        window.__loginOpening = false;
-        if (window.Maat) { window.Maat.__loginModalOpen = false; window.Maat.isLoginOpen = false; }
-        document.body.style.overflow = '';
-        var b = document.getElementById('loginBtn');
-        if (b) { b.disabled = false; b.style.pointerEvents = 'auto'; }
-      }
-      window.openUniversalLogin = function () {
-        resetLoginFlags();
-        window.openLoginModal();
-      };
-    })();
+    /* LOGIN UNIVERSEL (header multi-clic garanti) */
+    window.openUniversalLogin = function () {
+      resetLoginFlags();
+      window.openLoginModal();
+    };
 
     /* EASTER EGGS */
     (function () {
@@ -1718,7 +1774,7 @@
           idx++;
           if (idx === seq.length) {
             idx = 0;
-            showEasterEggToast('⚖️ MAÂT · VERITAS APERTA');
+            showEasterEggToast('⚖️ MAAT · VERITAS APERTA');
             window.openLoginModal();
           }
         } else { idx = (k === seq[0]) ? 1 : 0; }
@@ -1734,7 +1790,7 @@
         if (loginTimer) clearTimeout(loginTimer);
         loginTimer = setTimeout(function () {
           if (loginClicks >= 5) {
-            showEasterEggToast('👁️ ACCÈS TOKEN · SCEAU DE MAAT');
+            showEasterEggToast('👁️ ACCÈS SCELLÉ · SCEAU DE MAAT');
             window.openLoginModal();
           }
           loginClicks = 0;
@@ -1764,13 +1820,16 @@
       bar.style.width = total > 0 ? (window.scrollY / total * 100) + '%' : '0%';
     }, { passive: true });
 
+    var allReveal = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
         });
       }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+      allReveal.forEach(function (el) { obs.observe(el); });
+    } else {
+      allReveal.forEach(function (el) { el.classList.add('visible'); });
     }
 
     /* MOBILE NAV */
@@ -1818,7 +1877,7 @@
     }
 
     try {
-      console.info('%c[MAAT DATA LAKE] Portal ready · v2.1 · admin-session · RPC-verify · zéro démo', 'color:#00FFA3;font-weight:bold;background:#0A0D10;padding:3px 6px;border-radius:4px;');
+      console.info('%c[MAAT DATA LAKE] Portal ready · v2.2 · admin-session · RPC-verify · DLT-sealed', 'color:#00FFA3;font-weight:bold;background:#0A0D10;padding:3px 6px;border-radius:4px;');
     } catch (e) {}
 
   })();
