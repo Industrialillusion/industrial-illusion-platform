@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>K-MEH-20 | Industrial Illusion SARL — Vision Industrielle 2030</title>
-  <meta name="description" content="Kemet Modular Eco Hub 20 (K-MEH-20) : une technologie marocaine pour l'Afrique et le monde. Hardware industriel qui réinvente l'architecture des fabriques contemporaines. Objectif : modules Skid opérationnels d'ici 2030.">
+  <title>K-MEH-20 | Industrial Illusion SARL — Architecture Industrielle R&amp;D &amp; Vision 2030</title>
+  <meta name="description" content="Kemet Modular Eco Hub 20 (K-MEH-20) : une technologie marocaine pour l'Afrique et le monde. Hardware industriel (axe R&amp;D Phase 3, architecture propriétaire en phase de brevetage auprès de l'OMPIC) qui réinvente le concept des usines contemporaines. Objectif : modules Skid opérationnels d'ici 2030.">
   <meta name="theme-color" content="#090D10">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow">
@@ -51,34 +51,163 @@
   <link rel="stylesheet" href="assets/maat.css">
 
   <style>
-    html { background-color: #060A0D !important; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overflow-x: hidden; scroll-behavior: smooth; }
-    body { background-color: transparent !important; background-image: none !important; color: #F1F5F9 !important; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; min-height: 100vh; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; touch-action: manipulation; }
-    #spaceCanvas { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 0 !important; pointer-events: none !important; display: block !important; transform: translateZ(0); -webkit-transform: translateZ(0); }
-    #kmehAmbientLayer { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.35; background-image: radial-gradient(circle at 20% 30%, rgba(0, 255, 163, 0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(232, 200, 106, 0.06) 0%, transparent 45%); animation: ambientDrift 40s ease-in-out infinite alternate; }
-    @keyframes ambientDrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-2%, -1%) scale(1.05); } }
+    html {
+      background-color: #060A0D !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: transparent !important;
+      background-image: none !important;
+      color: #F1F5F9 !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      touch-action: manipulation;
+    }
+    #spaceCanvas {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 0 !important;
+      pointer-events: none !important;
+      display: block !important;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+    }
+    #kmehAmbientLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 163, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(232, 200, 106, 0.06) 0%, transparent 45%);
+      animation: ambientDrift 40s ease-in-out infinite alternate;
+    }
+    @keyframes ambientDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-2%, -1%) scale(1.05); }
+    }
     main, footer { position: relative; z-index: 10; }
     header { z-index: 50; }
+
+    /* Alignement strict du bouton Connexion & Menu sur index.html et purkemet.html */
+    header #loginBtn,
+    header #menuBtn {
+      min-height: 0 !important;
+      min-width: 0 !important;
+    }
+    header #loginBtn {
+      white-space: nowrap !important;
+    }
+
     input, select, textarea, .inp { font-size: 16px !important; }
     @media (min-width: 640px) { input, select, textarea, .inp { font-size: 0.8rem !important; } }
+
     .btn, button { min-height: 44px; min-width: 44px; }
-    #scrollProgress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #00B871, #00FFA3, #E8C86A, #C5A059); z-index: 9999; box-shadow: 0 0 12px rgba(0, 255, 163, .6); transition: width .1s ease-out; pointer-events: none; }
-    .reveal { opacity: 0; transform: translateY(35px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+
+    .cta-inline {
+      width: auto !important;
+      max-width: 100%;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .cta-inline:hover { transform: translateY(-1px); }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #00B871, #00FFA3, #E8C86A, #C5A059);
+      z-index: 9999;
+      box-shadow: 0 0 12px rgba(0, 255, 163, .6);
+      transition: width .1s ease-out;
+      pointer-events: none;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+    }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-    .animated-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(0, 255, 163, .5), transparent); animation: dividerPulse 3s ease-in-out infinite; margin: 2.5rem auto; max-width: 60%; }
-    @keyframes dividerPulse { 0%, 100% { opacity: .3; transform: scaleX(.7); } 50% { opacity: 1; transform: scaleX(1); } }
-    .glass-panel { background: linear-gradient(165deg, rgba(19, 25, 32, 0.88), rgba(9, 13, 16, 0.96)) !important; border: 1px solid rgba(197, 160, 89, 0.35) !important; border-radius: 1.25rem !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8) !important; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    .animated-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 163, .5), transparent);
+      animation: dividerPulse 3s ease-in-out infinite;
+      margin: 2.5rem auto;
+      max-width: 60%;
+    }
+    @keyframes dividerPulse {
+      0%, 100% { opacity: .3; transform: scaleX(.7); }
+      50% { opacity: 1; transform: scaleX(1); }
+    }
+
+    .glass-panel {
+      background: linear-gradient(165deg, rgba(19, 25, 32, 0.88), rgba(9, 13, 16, 0.96)) !important;
+      border: 1px solid rgba(197, 160, 89, 0.35) !important;
+      border-radius: 1.25rem !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8) !important;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
     @media (min-width: 640px) { .glass-panel { border-radius: 1.5rem !important; } }
-    .glass-panel.g { border-color: rgba(0, 255, 163, 0.45) !important; box-shadow: 0 0 35px -8px rgba(0, 255, 163, 0.18) !important; }
-    .glass-panel:hover { transform: translateY(-3px); border-color: rgba(0, 255, 163, 0.6) !important; }
-    .inp { width: 100%; background: rgba(0, 0, 0, 0.65) !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 0.75rem !important; padding: 0.75rem !important; color: #fff !important; outline: none; transition: border-color .2s; }
+    .glass-panel.g {
+      border-color: rgba(0, 255, 163, 0.45) !important;
+      box-shadow: 0 0 35px -8px rgba(0, 255, 163, 0.18) !important;
+    }
+    .glass-panel:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 255, 163, 0.6) !important;
+    }
+
+    .inp {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.65) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-radius: 0.75rem !important;
+      padding: 0.75rem !important;
+      color: #fff !important;
+      outline: none;
+      transition: border-color .2s;
+    }
     .inp:focus { border-color: #00FFA3 !important; box-shadow: 0 0 0 3px rgba(0,255,163,.12); }
-    .btn { padding: 0.85rem; border-radius: 0.8rem; font: 800 0.72rem 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; border: none; }
+
+    .btn {
+      padding: 0.85rem;
+      border-radius: 0.8rem;
+      font: 800 0.72rem 'JetBrains Mono', monospace;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+    }
     .btn-g { background: linear-gradient(135deg, #00B871, #059669) !important; color: #000 !important; }
     .btn-g:hover { filter: brightness(1.1); box-shadow: 0 0 25px rgba(0, 255, 163, 0.35); }
     .btn-au { background: linear-gradient(135deg, #E8C86A, #C5A059) !important; color: #1a1405 !important; }
     .btn-au:hover { filter: brightness(1.1); box-shadow: 0 0 25px rgba(197, 160, 89, 0.3); }
     .btn-o { background: rgba(0, 0, 0, 0.8) !important; border: 1px solid rgba(0, 255, 163, 0.5) !important; color: #00FFA3 !important; }
     .btn-o:hover { border-color: #00FFA3 !important; }
+
     @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes orbitRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes pupilPulse { 0%, 100% { r: 6.8; opacity: 1; } 50% { r: 8.6; opacity: .82; } }
@@ -105,7 +234,7 @@
       100% { background-position: 300% 50%; }
     }
 
-    /* ═════════ HERO CYBER-HOLOGRAM (piramide révolutionnaire) ═════════ */
+    /* ═════════ HERO CYBER-HOLOGRAM (pyramide révolutionnaire) ═════════ */
     .hero-cyber {
       position: relative;
       width: 100%;
@@ -162,7 +291,7 @@
       50%      { opacity: 0.95; transform: scale(1.08); }
     }
 
-    /* Piramide SVG principale */
+    /* Pyramide SVG principale */
     .cyber-pyramid {
       position: relative;
       z-index: 2;
@@ -234,8 +363,24 @@
     }
 
     /* Pillar cards */
-    .pillar-card { position: relative; padding: 1.5rem; border-radius: 1.25rem; background: linear-gradient(160deg, rgba(15,22,28,0.95), rgba(9,13,16,0.99)); border: 1px solid rgba(255,255,255,0.10); transition: all 0.35s cubic-bezier(0.4,0,0.2,1); overflow: hidden; }
-    .pillar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: 0; transition: opacity 0.3s; }
+    .pillar-card {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      background: linear-gradient(160deg, rgba(15,22,28,0.95), rgba(9,13,16,0.99));
+      border: 1px solid rgba(255,255,255,0.10);
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      overflow: hidden;
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
     .pillar-card:hover::before { opacity: 1; }
     .pillar-card.g { color: #00FFA3; border-color: rgba(0,255,163,0.25); }
     .pillar-card.g:hover { border-color: rgba(0,255,163,0.75); box-shadow: 0 20px 45px -15px rgba(0,255,163,0.35); transform: translateY(-4px); }
@@ -246,16 +391,43 @@
 
     /* Timeline */
     .timeline-step { position: relative; padding-left: 2.5rem; padding-bottom: 2rem; }
-    .timeline-step::before { content: ''; position: absolute; left: 11px; top: 30px; bottom: -10px; width: 2px; background: linear-gradient(180deg, rgba(0,255,163,0.6), rgba(0,255,163,0.05)); }
+    .timeline-step::before {
+      content: '';
+      position: absolute;
+      left: 11px; top: 30px; bottom: -10px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(0,255,163,0.6), rgba(0,255,163,0.05));
+    }
     .timeline-step:last-child::before { display: none; }
-    .timeline-dot { position: absolute; left: 0; top: 6px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; }
+    .timeline-dot {
+      position: absolute;
+      left: 0; top: 6px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 800;
+    }
     .timeline-dot.g { background: rgba(0,255,163,0.15); border: 2px solid #00FFA3; color: #00FFA3; box-shadow: 0 0 20px rgba(0,255,163,0.4); }
     .timeline-dot.au { background: rgba(232,200,106,0.15); border: 2px solid #E8C86A; color: #E8C86A; box-shadow: 0 0 20px rgba(232,200,106,0.4); }
     .timeline-dot.w { background: rgba(226,232,240,0.15); border: 2px solid #E2E8F0; color: #E2E8F0; box-shadow: 0 0 20px rgba(226,232,240,0.4); }
 
     .safe-top { padding-top: env(safe-area-inset-top); }
-    @media (max-width: 640px) { .glass-panel { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } body { font-size: 15px; } footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); } .hero-cyber { min-height: 55vh; height: 55vh; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+    @media (max-width: 640px) {
+      .cta-inline { white-space: normal !important; }
+      .glass-panel { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      body { font-size: 15px; }
+      footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+      .hero-cyber { min-height: 55vh; height: 55vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -270,8 +442,20 @@
       <a href="index.html" id="logoLink" class="flex items-center space-x-2 sm:space-x-3 shrink min-w-0 group" aria-label="Industrial Illusion SARL — Accueil">
         <div class="relative w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center shrink-0">
           <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <g class="anim-orbit"><ellipse cx="60" cy="60" rx="54" ry="54" stroke="#C5A059" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.6"/><circle cx="60" cy="6" r="2.2" fill="#00FFA3"/><circle cx="114" cy="60" r="2.2" fill="#00FFA3"/><circle cx="60" cy="114" r="2.2" fill="#00FFA3"/><circle cx="6" cy="60" r="2.2" fill="#00FFA3"/></g>
-            <g class="anim-counter-orbit"><ellipse cx="60" cy="60" rx="45" ry="45" stroke="#00FFA3" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45"/><circle cx="60" cy="15" r="1.6" fill="#E8C86A"/><circle cx="105" cy="60" r="1.6" fill="#E8C86A"/><circle cx="60" cy="105" r="1.6" fill="#E8C86A"/><circle cx="15" cy="60" r="1.6" fill="#E8C86A"/></g>
+            <g class="anim-orbit">
+              <ellipse cx="60" cy="60" rx="54" ry="54" stroke="#C5A059" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.6"/>
+              <circle cx="60" cy="6" r="2.2" fill="#00FFA3"/>
+              <circle cx="114" cy="60" r="2.2" fill="#00FFA3"/>
+              <circle cx="60" cy="114" r="2.2" fill="#00FFA3"/>
+              <circle cx="6" cy="60" r="2.2" fill="#00FFA3"/>
+            </g>
+            <g class="anim-counter-orbit">
+              <ellipse cx="60" cy="60" rx="45" ry="45" stroke="#00FFA3" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45"/>
+              <circle cx="60" cy="15" r="1.6" fill="#E8C86A"/>
+              <circle cx="105" cy="60" r="1.6" fill="#E8C86A"/>
+              <circle cx="60" cy="105" r="1.6" fill="#E8C86A"/>
+              <circle cx="15" cy="60" r="1.6" fill="#E8C86A"/>
+            </g>
             <path d="M20 54 Q32 44 46 42" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
             <path d="M100 54 Q88 44 74 42" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
             <path d="M22 60 Q60 38 98 60 Q60 82 22 60 Z" stroke="#00FFA3" stroke-width="2.2" fill="#0A0D10"/>
@@ -295,20 +479,29 @@
         <a href="apropos.html" class="hover:text-cyberGreen transition-colors">À Propos</a>
       </nav>
       <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-        <button type="button" id="loginBtn" onclick="if (window.ensureInit) window.ensureInit(); if (window.openUniversalLogin) window.openUniversalLogin();" aria-label="Connexion" class="btn btn-g !py-1.5 sm:!py-2 !px-2.5 sm:!px-4 text-[10px] sm:text-xs font-bold whitespace-nowrap shadow-lg">Connexion 🔒</button>
-        <button type="button" id="menuBtn" onclick="window.toggleMobileNav()" class="lg:hidden p-1.5 sm:p-2 text-slate-300 hover:text-white rounded-lg border border-white/10 text-sm shrink-0" aria-expanded="false" aria-controls="mobileNavMenu">☰</button>
+        <button type="button" id="loginBtn"
+                onclick="if (window.ensureInit) window.ensureInit(); if (window.openUniversalLogin) window.openUniversalLogin();"
+                aria-label="Connexion à l'espace membre"
+                class="btn btn-g cta-inline !py-1.5 sm:!py-2 !px-2.5 sm:!px-4 text-[10px] sm:text-xs font-bold shadow-lg">
+          Connexion 🔒
+        </button>
+        <button type="button" id="menuBtn" onclick="window.toggleMobileNav()"
+                class="lg:hidden p-1.5 sm:p-2 text-slate-300 hover:text-white rounded-lg border border-white/10 text-sm shrink-0"
+                aria-label="Menu Mobile" aria-expanded="false" aria-controls="mobileNavMenu">
+          ☰
+        </button>
       </div>
     </div>
     <nav id="mobileNavMenu" class="hidden lg:hidden border-t border-white/10 bg-obsidianCard/98 backdrop-blur-xl px-5 py-4 space-y-3 font-mono text-xs uppercase tracking-wider" aria-label="Navigation mobile">
       <a href="index.html" class="block text-slate-300 hover:text-cyberGreen py-2">Accueil</a>
       <a href="purkemet.html" class="block text-slate-300 hover:text-cyberGreen py-2">PurKemet B2B</a>
-      <a href="kmeh20.html" class="block text-cyberGreen font-bold py-2">K-MEH-20</a>
-      <a href="datalake.html" class="block text-slate-300 hover:text-cyberGreen py-2">Data Lake</a>
+      <a href="kmeh20.html" class="block text-cyberGreen font-bold py-2">Architecture K-MEH-20</a>
+      <a href="datalake.html" class="block text-slate-300 hover:text-cyberGreen py-2">Maat Data Lake</a>
       <a href="carrieres.html" class="block text-slate-300 hover:text-cyberGreen py-2">Carrières</a>
       <a href="apropos.html" class="block text-slate-300 hover:text-cyberGreen py-2">À Propos</a>
       <hr class="border-white/10 my-2">
-      <a href="pwa.html" class="block text-cyberGreen py-2 font-bold">📱 PWA Opérateur</a>
-      <a href="dashboard.html" class="block text-kemetGoldBright py-2">🏨 Espace Client ESG</a>
+      <a href="pwa.html" class="block text-cyberGreen py-2 font-bold">📱 Workstation Opérateur (PWA)</a>
+      <a href="dashboard.html" class="block text-kemetGoldBright py-2">🏢 Espace Client ESG</a>
       <a href="admin.html" class="block text-slate-400 hover:text-white py-2">👑 Control Tower DG</a>
     </nav>
   </header>
@@ -320,8 +513,8 @@
       <div class="hero-kmeh">
         <div class="hero-text space-y-5 sm:space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyberGreen/10 border border-cyberGreen/40 text-cyberGreen text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase max-w-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyberGreen animate-pulse shrink-0"></span>
-            <span>🇲🇦 Vision 2030 · Souveraineté Industrielle du Royaume</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-cyberGreen animate-pulse shrink-0" aria-hidden="true"></span>
+            <span>🇲🇦 Vision 2030 · Axe Industriel R&amp;D (Phase 3) · Souveraineté du Royaume</span>
           </div>
 
           <h2 class="font-kemetTitle text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight leading-[1.02]">
@@ -332,25 +525,25 @@
           </h2>
 
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-sans max-w-2xl">
-            <strong class="text-white">K-MEH-20 (Kemet Modular Eco Hub 20)</strong> n'est pas une simple usine. C'est un <strong class="text-cyberGreen">hardware industriel qui réinvente le concept architectural même des usines contemporaines</strong> : une infrastructure biomimétique en forme de pyramide tronquée, conçue pour métamorphoser le passif environnemental africain en actif stratégique. Notre objectif : <strong class="text-kemetGoldBright">modules Skid opérationnels d'ici 2030</strong>.
+            <strong class="text-white">K-MEH-20 (Kemet Modular Eco Hub 20)</strong> n'est pas une simple usine. C'est un <strong class="text-cyberGreen">hardware industriel qui réinvente le concept architectural même des usines contemporaines</strong> : une infrastructure biomimétique en forme de pyramide tronquée, conçue pour métamorphoser les gisements résiduels des territoires en actifs industriels et énergétiques souverains. Notre objectif : <strong class="text-kemetGoldBright">modules Skid opérationnels d'ici 2030</strong>.
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
             <div class="p-2.5 bg-black/60 rounded-lg border border-cyberGreen/30 text-center">
               <div class="text-base sm:text-lg font-black text-cyberGreen">2030</div>
-              <div class="text-[9px] uppercase text-slate-400 tracking-wider">Objectif Skids</div>
+              <div class="text-[9px] uppercase text-slate-400 tracking-wider">Objectif Skid</div>
             </div>
             <div class="p-2.5 bg-black/60 rounded-lg border border-kemetGold/30 text-center">
               <div class="text-base sm:text-lg font-black text-kemetGoldBright">20 000 t</div>
-              <div class="text-[9px] uppercase text-slate-400 tracking-wider">Capacité/an</div>
+              <div class="text-[9px] uppercase text-slate-400 tracking-wider">Cible / unité / an</div>
             </div>
             <div class="p-2.5 bg-black/60 rounded-lg border border-white/15 text-center">
               <div class="text-base sm:text-lg font-black text-white">2050</div>
-              <div class="text-[9px] uppercase text-slate-400 tracking-wider">100+ Hubs</div>
+              <div class="text-[9px] uppercase text-slate-400 tracking-wider">Vision 100+ Unités</div>
             </div>
             <div class="p-2.5 bg-black/60 rounded-lg border border-kemetGold/30 text-center">
               <div class="text-base sm:text-lg font-black text-kemetGoldBright">🇲🇦</div>
-              <div class="text-[9px] uppercase text-slate-400 tracking-wider">Souverain</div>
+              <div class="text-[9px] uppercase text-slate-400 tracking-wider">R&amp;D Maroc</div>
             </div>
           </div>
 
@@ -359,12 +552,12 @@
               Demander l'Accréditation Industrielle 🔒
             </button>
             <a href="purkemet.html" class="btn btn-au w-full sm:w-auto text-xs !py-3 sm:!py-3.5 px-6">
-              Découvrir PurKemet (Track 0) →
+              Découvrir PurKemet B2B (Phase 1) →
             </a>
           </div>
 
           <div class="p-3 bg-black/60 rounded-xl border border-kemetGold/30 text-[10px] font-mono text-slate-400 leading-relaxed max-w-xl">
-            <strong class="text-kemetGoldBright">Statut Légal & PI :</strong> Technologie propriétaire avancée, en cours de développement et de préparation au dépôt de brevets auprès de l'<strong class="text-white">OMPIC</strong>. Les spécifications techniques complètes, bilans thermodynamiques et schémas d'ingénierie sont consultables uniquement en <strong class="text-white">Virtual Data Room</strong>, sous NDA et accréditation préalable.
+            <strong class="text-kemetGoldBright">Statut R&amp;D &amp; Propriété Intellectuelle :</strong> Axe industriel de long terme (Phase 3) indépendant des opérations logistiques actuelles de PurKemet, reposant sur une <strong class="text-white">architecture propriétaire (en phase de brevetage auprès de l'OMPIC)</strong>. Les spécifications techniques complètes, bilans d'ingénierie et schémas industriels sont consultables uniquement en <strong class="text-white">Virtual Data Room</strong>, après signature préalable d'un accord de confidentialité (NDA) et validation d'accréditation.
           </div>
         </div>
 
@@ -372,7 +565,7 @@
         <div class="hero-cyber" aria-label="Représentation holographique du hub K-MEH-20">
           <div class="cyber-scanline" aria-hidden="true"></div>
 
-          <svg class="cyber-pyramid" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Piramide tronquée holographique — hub industriel K-MEH-20">
+          <svg class="cyber-pyramid" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pyramide tronquée holographique — hub industriel K-MEH-20">
             <defs>
               <radialGradient id="coreHalo" cx="50%" cy="55%" r="50%">
                 <stop offset="0%" stop-color="#00FFA3" stop-opacity="0.5"/>
@@ -459,7 +652,7 @@
 
             <g font-family="JetBrains Mono, monospace" font-weight="800">
               <text class="cyber-label" x="300" y="540" text-anchor="middle" font-size="13" style="animation-delay: 0s;">VISION 2030</text>
-              <text class="cyber-label" x="300" y="562" text-anchor="middle" font-size="9" fill="#94A3B8" style="animation-delay: 1s;">MODULES SKIDS · KÉNITRA AFZ</text>
+              <text class="cyber-label" x="300" y="562" text-anchor="middle" font-size="9" fill="#94A3B8" style="animation-delay: 1s;">MODULES SKID · CIBLE ZAI KÉNITRA</text>
             </g>
 
             <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#64748B" opacity="0.85">
@@ -485,19 +678,19 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="pillar-card g">
-          <div class="text-3xl mb-3">♻️</div>
+          <div class="text-3xl mb-3" aria-hidden="true">♻️</div>
           <h4 class="font-kemetTitle text-lg font-black text-white mb-2">Métabolisme Circulaire</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Chaque flux entrant devient une ressource : matière première secondaire, énergie, amendement pour les sols. Aucun rejet liquide, aucune perte thermique significative. La circularité n'est pas un slogan, c'est une architecture physique.</p>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Chaque flux entrant a vocation à redevenir une ressource : matière première secondaire, énergie ou amendement organique des sols (Phase 3). Architecture éco-conçue en circuit fermé (objectif zéro rejet liquide et haute efficacité énergétique). La circularité n'est pas un slogan, c'est une architecture physique.</p>
         </div>
         <div class="pillar-card au">
-          <div class="text-3xl mb-3">🏛️</div>
+          <div class="text-3xl mb-3" aria-hidden="true">🏛️</div>
           <h4 class="font-kemetTitle text-lg font-black text-white mb-2">Souveraineté Technologique</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Conçu au Maroc, assemblé au Maroc, exporté depuis le Maroc. Modules Skid pré-testés en usine, propriété intellectuelle protégée par dépôt OMPIC en préparation. Le continent africain devient fournisseur — pas client — de sa propre infrastructure lourde.</p>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Conçu au Maroc, à vocation d'assemblage et d'export depuis le Maroc. Modules Skid pré-testés en usine, architecture propriétaire (en phase de brevetage auprès de l'OMPIC). Le Royaume et le continent africain deviennent producteurs — et non simples importateurs — de leurs propres infrastructures industrielles.</p>
         </div>
         <div class="pillar-card w">
-          <div class="text-3xl mb-3">👤</div>
+          <div class="text-3xl mb-3" aria-hidden="true">👤</div>
           <h4 class="font-kemetTitle text-lg font-black text-white mb-2">Humanisme Industriel</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">L'opérateur est un pilote protégé, pas une ressource exécutante. Wearables biométriques, cycles ralentis automatiquement en cas de fatigue, redistribution de la valeur via Actions de Classe B. L'Industrie 5.0 subordonne la cadence à la dignité.</p>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">L'opérateur est un technicien qualifié et protégé, non une simple variable d'ajustement : ergonomie assistée, capteurs de sécurité environnementale, couverture sociale complète (CNSS/AMO) et enveloppe statutaire cible de 20 % des résultats nets dédiée à la protection sociale complémentaire et, à maturité (au-delà de 36 mois en CDI), à l'intéressement patrimonial (Actions de Classe B sans droit de vote). L'Industrie 5.0 conjugue performance et dignité.</p>
         </div>
       </div>
     </section>
@@ -509,32 +702,32 @@
       <div class="text-center max-w-3xl mx-auto space-y-3 mb-8">
         <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Feuille de Route · 2026 → 2050</span>
         <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">De la Vision à l'Industrialisation</h3>
-        <p class="text-sm text-slate-300 font-sans">Un plan par étapes, mesurable, aligné sur la stratégie continentale de Kemet Modular Eco Hub.</p>
+        <p class="text-sm text-slate-300 font-sans">Un plan séquencé et mesurable, articulant la montée en puissance opérationnelle de PurKemet et l'industrialisation de K-MEH-20.</p>
       </div>
       <div class="max-w-3xl mx-auto glass-panel p-6 sm:p-8 space-y-6">
         <div class="timeline-step">
           <div class="timeline-dot g">1</div>
-          <span class="text-xs font-mono font-bold text-cyberGreen uppercase tracking-wider">2026 · Phase de Consolidation</span>
-          <h4 class="font-kemetTitle text-lg font-black text-white mt-1 mb-1">Track 0 PurKemet Opérationnel</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Déploiement du réseau logistique HoReCa à Marrakech. Captation initiale des gisements matière. Maat OS opérationnel, Data Lake actif. Alimentation de l'Africa-Polymer-Dataset par millions de signatures NIR.</p>
+          <span class="text-xs font-mono font-bold text-cyberGreen uppercase tracking-wider">2026–2029 · Socle Opérationnel (Phases 1 &amp; 2)</span>
+          <h4 class="font-kemetTitle text-lg font-black text-white mt-1 mb-1">Déploiement du Réseau PurKemet B2B</h4>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Lancement du hub pilote de Marrakech-Tamansourt puis extension régionale sur l'axe atlantique (Agadir / Souss-Massa, Safi / Essaouira) auprès de l'ensemble des producteurs professionnels B2B (industries, logistique, grande distribution, cliniques, campus, tertiaire et hôtellerie). Maat OS opérationnel et consolidation dans le Maat Data Lake des référentiels empiriques de caractérisation et de traçabilité matière (pureté Grade A &ge; 98 %).</p>
         </div>
         <div class="timeline-step">
           <div class="timeline-dot au">2</div>
-          <span class="text-xs font-mono font-bold text-kemetGoldBright uppercase tracking-wider">2028–2030 · Prototypage Modulaire</span>
+          <span class="text-xs font-mono font-bold text-kemetGoldBright uppercase tracking-wider">Horizon 2029–2030 · Phase 3 (Ingénierie &amp; Prototypage Skid)</span>
           <h4 class="font-kemetTitle text-lg font-black text-white mt-1 mb-1">Modules Skid Opérationnels · Objectif Central</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Conception, fabrication et test des 8 modules Skid ISO. Assemblage du premier hub pilote à Kénitra Atlantic Free Zone. Validation des cycles thermodynamiques Kemet Loop. <strong class="text-kemetGoldBright">C'est notre horizon : modules fonctionnels d'ici 2030.</strong></p>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Dans le cadre d'un cycle d'investissement industriel dédié et indépendant de PurKemet, conception, fabrication et qualification des 8 modules Skid ISO. Assemblage visé de la première unité pilote au sein de la Zone d'Accélération Industrielle (ZAI) de Kénitra. <strong class="text-kemetGoldBright">C'est notre horizon industriel : modules fonctionnels d'ici 2030.</strong></p>
         </div>
         <div class="timeline-step">
           <div class="timeline-dot w">3</div>
-          <span class="text-xs font-mono font-bold text-white uppercase tracking-wider">2032–2040 · Déploiement Régional</span>
+          <span class="text-xs font-mono font-bold text-white uppercase tracking-wider">2032–2040 · Déploiement National</span>
           <h4 class="font-kemetTitle text-lg font-black text-white mt-1 mb-1">Maillage Territorial Marocain</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Hubs K-MEH-20 dans les principales métropoles du Royaume : Marrakech, Casablanca, Rabat, Tanger, Agadir. Production sérielle à Kénitra. Formation des équipes locales. Réplication du modèle à l'échelle nationale.</p>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Déploiement progressif d'unités K-MEH-20 dans les grands pôles économiques du Royaume : Marrakech, Agadir, Casablanca, Tanger, Rabat. Industrialisation modulaire en série visée à Kénitra, formation d'équipes techniques locales et réplication structurée à l'échelle nationale.</p>
         </div>
         <div class="timeline-step">
           <div class="timeline-dot au">4</div>
-          <span class="text-xs font-mono font-bold text-kemetGoldBright uppercase tracking-wider">2040–2050 · Expansion Continentale</span>
-          <h4 class="font-kemetTitle text-lg font-black text-white mt-1 mb-1">Corridors Africains & Asie</h4>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Déploiement le long des corridors Dakar, Abidjan, Lagos, Nairobi, Le Caire. Export de la technologie vers les grands hubs urbains asiatiques. Le modèle marocain devient référence mondiale de l'industrie souveraine et circulaire.</p>
+          <span class="text-xs font-mono font-bold text-kemetGoldBright uppercase tracking-wider">2040–2050 · Expansion Continentale &amp; Internationale</span>
+          <h4 class="font-kemetTitle text-lg font-black text-white mt-1 mb-1">Corridors Africains &amp; Internationaux</h4>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed">Déploiement le long des grands corridors africains (Dakar, Abidjan, Lagos, Nairobi, Le Caire) et ouverture vers des marchés partenaires internationaux. Le standard conçu au Maroc s'affirme comme une référence internationale de l'industrie souveraine et circulaire.</p>
         </div>
       </div>
     </section>
@@ -545,24 +738,24 @@
     <section class="reveal">
       <div class="glass-panel g p-6 sm:p-10 lg:p-12 space-y-6">
         <div class="max-w-3xl mx-auto text-center space-y-3">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Accès Institutionnel · Rétention Propriétaire</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Accès Institutionnel · Architecture Propriétaire</span>
           <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">
             Spécifications Techniques Complètes · Accès sur Accréditation
           </h3>
           <p class="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
-            Les bilans thermodynamiques du Kemet Loop, les plans d'assemblage des 8 modules Skid, les schémas d'ingénierie et la roadmap technique détaillée sont protégés par rétention propriétaire (dépôt OMPIC en préparation). L'accès est réservé aux <strong class="text-white">fonds d'investissement qualifiés, banques de développement, partenaires industriels et institutions étatiques</strong>, après signature d'un NDA et validation d'éligibilité par la Direction Générale.
+            Les schémas d'ingénierie, les plans d'assemblage des 8 modules Skid et la feuille de route technique détaillée relèvent d'une <strong class="text-white">architecture propriétaire (en phase de brevetage auprès de l'OMPIC)</strong>. L'accès est réservé aux <strong class="text-white">fonds d'investissement qualifiés, banques de développement, partenaires industriels et institutions étatiques</strong>, après signature préalable d'un accord de confidentialité (NDA) et validation d'éligibilité par la Direction Générale.
           </p>
         </div>
         <div class="max-w-3xl mx-auto p-4 sm:p-5 bg-black/60 rounded-2xl border border-kemetGold/40 space-y-2.5">
           <div class="flex items-center gap-2 font-mono">
-            <span class="w-2 h-2 rounded-full bg-kemetGoldBright animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-kemetGoldBright animate-pulse" aria-hidden="true"></span>
             <span class="text-kemetGoldBright font-bold uppercase text-[11px] tracking-widest">Procédure d'Accréditation</span>
           </div>
           <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans">
             <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Soumission du formulaire de demande d'accréditation industrielle</span></li>
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Examen d'éligibilité par la Direction Générale (48h)</span></li>
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Signature préalable d'un accord de non-divulgation (NDA)</span></li>
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Réception d'un token d'accès unique pour la Virtual Data Room</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Examen d'éligibilité par la Direction Générale (sous 48 h)</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Signature préalable d'un accord de confidentialité (NDA)</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold shrink-0">▸</span><span>Réception d'un identifiant d'accès sécurisé à usage unique pour la Virtual Data Room</span></li>
           </ul>
         </div>
         <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2 font-mono">
@@ -574,7 +767,7 @@
           </a>
         </div>
         <p class="text-[10px] text-slate-500 font-mono max-w-xl mx-auto text-center">
-          Accès strictement restreint. Toute demande est soumise à vérification d'éligibilité, signature NDA préalable et journalisation complète (audit trail immuable).
+          Accès strictement restreint. Toute demande est soumise à vérification d'éligibilité, signature préalable d'un accord de confidentialité (NDA) et journalisation complète (audit trail immuable).
         </p>
       </div>
     </section>
@@ -584,8 +777,8 @@
   <!-- FOOTER -->
   <footer class="border-t border-white/10 py-6 sm:py-8 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2 font-mono">
-      <p>© <span id="year">2026</span> Industrial Illusion SARL — Deep Tech Systems · Éditeur de logiciels industriels souverains. Tous droits réservés.</p>
-      <p class="text-[9px] sm:text-[10px]">Siège social : Préfecture de Marrakech, Région Marrakech-Safi, Royaume du Maroc · Conforme Loi CNDP n° 09-08 & Loi n° 28-00</p>
+      <p>© <span id="year">2026</span> Industrial Illusion SARL — Deep Tech Systems · Opérateur de valorisation industrielle B2B &amp; éditeur de systèmes souverains. Tous droits réservés.</p>
+      <p class="text-[9px] sm:text-[10px]">Siège social : Préfecture de Marrakech, Région Marrakech-Safi, Royaume du Maroc · Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP)</p>
       <p class="text-[9px] sm:text-[10px] text-slate-600">K-MEH-20 · Maat OS · PurKemet B2B · Maat Data Lake — Propriété intellectuelle exclusive de la société.</p>
     </div>
   </footer>
@@ -598,32 +791,32 @@
       <div class="border-b border-white/10 pb-2">
         <span class="lbl au">Dossier Industriel Restreint · OMPIC</span>
         <h3 class="font-kemetTitle text-sm sm:text-base font-bold text-white mt-1">Demande d'Accréditation Industrielle</h3>
-        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Accès aux spécifications techniques K-MEH-20. Examen sous 48h par la Direction Générale.</p>
+        <p class="text-[10px] text-slate-400 font-sans mt-0.5">Accès aux spécifications techniques K-MEH-20. Examen sous 48 h par la Direction Générale.</p>
       </div>
 
       <p class="text-[10px] text-slate-300 font-sans leading-relaxed p-2.5 bg-cyberGreen/5 border border-cyberGreen/30 rounded-lg">
-        L'accès aux spécifications techniques détaillées, à la roadmap d'ingénierie et à notre propriété intellectuelle est soumis à une procédure d'accréditation stricte. Cette mesure est essentielle pour garantir la protection de nos secrets industriels et de notre souveraineté technologique.
+        L'accès aux spécifications techniques détaillées, à la feuille de route d'ingénierie et à notre architecture propriétaire (en phase de brevetage auprès de l'OMPIC) est soumis à une procédure d'accréditation stricte. Cette mesure garantit la protection de nos secrets industriels et de notre souveraineté technologique.
       </p>
 
       <form id="accreditForm" onsubmit="window.handleAccreditSubmit(event)" class="space-y-2.5 sm:space-y-3" novalidate>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="lbl block mb-1" for="ac_first">Prénom *</label>
-            <input id="ac_first" type="text" name="first_name" required autocomplete="given-name" placeholder="ex: Mehdi" class="inp">
+            <input id="ac_first" type="text" name="first_name" required autocomplete="given-name" placeholder="ex. : Mehdi" class="inp">
           </div>
           <div>
             <label class="lbl block mb-1" for="ac_last">Nom de famille *</label>
-            <input id="ac_last" type="text" name="last_name" required autocomplete="family-name" placeholder="ex: Benjelloun" class="inp">
+            <input id="ac_last" type="text" name="last_name" required autocomplete="family-name" placeholder="ex. : Benjelloun" class="inp">
           </div>
         </div>
         <div>
           <label class="lbl block mb-1" for="ac_entity">Entreprise / Fonds / Institution *</label>
-          <input id="ac_entity" type="text" name="entity_name" required autocomplete="organization" placeholder="ex: Fonds Souverain / Banque / Ministère" class="inp">
+          <input id="ac_entity" type="text" name="entity_name" required autocomplete="organization" placeholder="ex. : Fonds d'Investissement / Banque / Institution / Industriel" class="inp">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="lbl block mb-1" for="ac_role">Fonction / Rôle *</label>
-            <input id="ac_role" type="text" name="role_title" required placeholder="ex: Directeur Investissements" class="inp">
+            <input id="ac_role" type="text" name="role_title" required placeholder="ex. : Directeur des Investissements" class="inp">
           </div>
           <div>
             <label class="lbl block mb-1" for="ac_phone">Téléphone / WhatsApp *</label>
@@ -631,7 +824,7 @@
           </div>
         </div>
         <div>
-          <label class="lbl block mb-1" for="ac_email">Email professionnel *</label>
+          <label class="lbl block mb-1" for="ac_email">E-mail professionnel *</label>
           <input id="ac_email" type="email" name="email" required autocomplete="email" placeholder="m.benjelloun@institution.ma" class="inp">
           <p class="text-[9px] text-slate-500 mt-1 font-sans">Domaines génériques (@gmail.com, @yahoo.com, etc.) non acceptés.</p>
         </div>
@@ -642,14 +835,14 @@
         <div class="p-2.5 bg-black/60 rounded-xl border border-white/10 text-[10px] text-slate-400 space-y-1 font-sans">
           <label class="flex items-start gap-2 cursor-pointer">
             <input type="checkbox" id="ac_nda" name="nda_agreement" required class="mt-1 w-4 h-4 shrink-0 rounded border-white/20 text-cyberGreen focus:ring-0">
-            <span class="leading-relaxed">Je confirme agir au nom de mon institution et accepte la signature préalable d'un accord de non-divulgation (NDA) avant ouverture des accès techniques.</span>
+            <span class="leading-relaxed">Je confirme agir au nom de mon institution et accepte la signature préalable d'un accord de confidentialité (NDA) avant ouverture des accès techniques.</span>
           </label>
         </div>
         <button type="submit" id="btnAccreditSubmit" class="btn btn-g w-full !py-2.5 sm:!py-3 font-bold mt-1">
           Transmettre la Demande d'Accréditation 🔒
         </button>
         <p class="text-[9px] text-slate-500 leading-relaxed text-center font-sans">
-          Conformité stricte Loi CNDP n° 09-08 · Traitement confidentiel par la Direction Générale.
+          Conforme à la Loi n° 09-08 (CNDP) · Traitement confidentiel par la Direction Générale.
         </p>
       </form>
     </div>
@@ -669,6 +862,80 @@
     (function () {
       var y = document.getElementById('year');
       if (y) y.textContent = String(new Date().getFullYear());
+    })();
+
+    /* ============================================================
+       LOGIN MULTI-CLIC
+       ============================================================ */
+    (function () {
+      var _origOpenLogin = window.openUniversalLogin;
+
+      function resetLoginFlags() {
+        window.__loginModalOpen = false;
+        window.__isLoginOpen = false;
+        window.__loginOpening = false;
+        if (window.Maat) {
+          window.Maat.__loginModalOpen = false;
+          window.Maat.isLoginOpen = false;
+        }
+        document.body.style.overflow = '';
+        var b = document.getElementById('loginBtn');
+        if (b) { b.disabled = false; b.style.pointerEvents = 'auto'; }
+      }
+
+      function findLoginModal() {
+        return document.getElementById('universalLoginModal') ||
+               document.getElementById('loginModal') ||
+               document.querySelector('.universal-login-modal') ||
+               document.querySelector('[data-login-modal]');
+      }
+
+      function bindCloseHandlers(m) {
+        if (!m || m._hasCleanClose) return;
+        m._hasCleanClose = true;
+
+        function closeCleanly() {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+          m.style.display = 'none';
+          resetLoginFlags();
+          try { if (m.parentNode) m.parentNode.removeChild(m); } catch (e) {}
+        }
+
+        var triggers = m.querySelectorAll('button[aria-label="Fermer"], .close-modal, .modal-close, [data-close], button.close');
+        triggers.forEach(function (btn) { btn.addEventListener('click', closeCleanly); });
+
+        m.addEventListener('click', function (e) {
+          if (e.target === m || e.target.classList.contains('backdrop')) closeCleanly();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && document.body.contains(m) && m.style.display !== 'none' && !m.classList.contains('hidden')) {
+            closeCleanly();
+          }
+        });
+      }
+
+      window.openUniversalLogin = function () {
+        resetLoginFlags();
+        var stale = findLoginModal();
+        if (stale && stale.parentNode) {
+          try { stale.parentNode.removeChild(stale); } catch (e) {}
+        }
+        if (typeof _origOpenLogin === 'function') {
+          try { _origOpenLogin(); } catch (err) {}
+        }
+        setTimeout(function () {
+          var m = findLoginModal();
+          if (m) {
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            m.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            bindCloseHandlers(m);
+          }
+        }, 30);
+      };
     })();
 
     /* MODAL HELPERS */
@@ -750,11 +1017,11 @@
       }
       if (!payload.nda_accepted) {
         btn.disabled = false; btn.textContent = original;
-        return toast('Veuillez accepter l\'accord de non-divulgation (NDA).', 'warn');
+        return toast('Veuillez accepter l\'accord de confidentialité (NDA).', 'warn');
       }
       if (!isProfessionalEmail(payload.email)) {
         btn.disabled = false; btn.textContent = original;
-        return toast('Email professionnel requis. Domaines génériques (Gmail, Yahoo…) refusés.', 'warn');
+        return toast('E-mail professionnel requis. Domaines génériques (Gmail, Yahoo…) refusés.', 'warn');
       }
 
       if (window.ensureInit) window.ensureInit();
@@ -777,7 +1044,7 @@
           }]);
           if (r2.error) throw r2.error;
         }
-        toast('Demande transmise à la Direction Générale. Examen sous 48h. Protocole NDA envoyé par email après approbation.', 'ok');
+        toast('Demande transmise à la Direction Générale. Examen sous 48 h. Protocole de confidentialité (NDA) envoyé par e-mail après approbation.', 'ok');
         if (window.Maat && window.Maat.buzz) window.Maat.buzz(80);
         form.reset();
         btn.textContent = '✓ Demande Enregistrée';
@@ -831,13 +1098,16 @@
     }, { passive: true });
 
     /* REVEAL */
+    var allReveal = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
         });
       }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+      allReveal.forEach(function (el) { obs.observe(el); });
+    } else {
+      allReveal.forEach(function (el) { el.classList.add('visible'); });
     }
 
     /* SERVICE WORKER */
