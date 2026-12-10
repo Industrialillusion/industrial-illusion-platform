@@ -1,17 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="fr" class="dark font-sans scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Qui Sommes-Nous | Industrial Illusion SARL — Éditeur de Logiciels Industriels Souverains</title>
-  <meta name="description" content="Industrial Illusion SARL — Deep Tech Systems. Transformer le passif continental en or souverain : faire du déchet le trésor de notre siècle. Modèle marocain pour l'Afrique et l'Asie. Conforme Loi 28-00 & CNDP n° 09-08.">
+  <title>À Propos | Industrial Illusion SARL — Valorisation Industrielle B2B &amp; Systèmes Souverains</title>
+  <meta name="description" content="Industrial Illusion SARL — Deep Tech Systems. Opérateur de valorisation industrielle B2B et concepteur d'infrastructures cyber-physiques souveraines basé à Marrakech (PurKemet B2B, Maat OS, Maat Data Lake, R&amp;D K-MEH-20). Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP).">
   <meta name="theme-color" content="#090D10">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Industrial Illusion · Qui Sommes-Nous">
+  <meta name="apple-mobile-web-app-title" content="Industrial Illusion · À Propos">
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -45,7 +46,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="assets/tw-config.js"></script>
   <script src="assets/config.js"></script>
-    <script src="assets/monitoring.js" defer></script>
+  <script src="assets/monitoring.js" defer></script>
   <script src="assets/rate-limiter.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <link rel="stylesheet" href="assets/maat.css">
@@ -98,6 +99,29 @@
 
     main, footer { position: relative; z-index: 10; }
     header { z-index: 50; }
+
+    /* Alignement strict des boutons Header sur l'ensemble du site */
+    header #loginBtn,
+    header #adminShortcutBtn,
+    header #menuBtn {
+      min-height: 0 !important;
+      min-width: 0 !important;
+    }
+    header #loginBtn,
+    header #adminShortcutBtn {
+      white-space: nowrap !important;
+    }
+
+    .cta-inline {
+      width: auto !important;
+      max-width: 100%;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .cta-inline:hover { transform: translateY(-1px); }
 
     input, select, textarea, .inp { font-size: 16px !important; }
     @media (min-width: 640px) {
@@ -330,7 +354,7 @@
     .timeline-step.is-active .year-badge { color: #00FFA3; }
     .timeline-step .year-badge {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 900;
       color: #fff;
       font-family: 'Cinzel', serif;
@@ -351,7 +375,7 @@
     .metric-card:hover { border-color: rgba(0,255,163,0.55); transform: translateY(-2px); }
     .metric-card__value {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
       font-weight: 800;
       color: #00FFA3;
       line-height: 1.1;
@@ -361,7 +385,7 @@
     .metric-card.au:hover { border-color: rgba(232,200,106,0.6); }
     .metric-card.au .metric-card__value { color: #E8C86A; }
 
-    /* TRACK CARDS */
+    /* AXE CARDS */
     .track-card {
       position: relative;
       padding: 1.5rem;
@@ -445,6 +469,7 @@
     .safe-top { padding-top: env(safe-area-inset-top); }
 
     @media (max-width: 640px) {
+      .cta-inline { white-space: normal !important; }
       .glass-panel { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
       body { font-size: 15px; }
       footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
@@ -516,14 +541,14 @@
         <button type="button" id="adminShortcutBtn"
                 onclick="if (window.openAdminLoginModal) window.openAdminLoginModal();"
                 aria-label="Connexion Super-Admin"
-                title="Connexion Super-Admin · Email / Mot de passe"
+                title="Connexion Super-Admin · E-mail / Mot de passe"
                 class="hidden sm:inline-flex btn btn-au !py-1.5 sm:!py-2 !px-2 sm:!px-3 text-[10px] sm:text-xs font-bold whitespace-nowrap shadow-lg">
           👑 Admin
         </button>
         <button type="button" id="loginBtn"
                 onclick="if (window.ensureInit) window.ensureInit(); if (window.openUniversalLogin) window.openUniversalLogin(); if (window.__eeOnLoginClick) window.__eeOnLoginClick();"
                 aria-label="Connexion à l'espace membre"
-                class="btn btn-g !py-1.5 sm:!py-2 !px-2.5 sm:!px-4 text-[10px] sm:text-xs font-bold whitespace-nowrap shadow-lg">
+                class="btn btn-g cta-inline !py-1.5 sm:!py-2 !px-2.5 sm:!px-4 text-[10px] sm:text-xs font-bold shadow-lg">
           Connexion 🔒
         </button>
         <button type="button" id="menuBtn" onclick="window.toggleMobileNav()"
@@ -534,7 +559,7 @@
 
     <nav id="mobileNavMenu" class="hidden lg:hidden border-t border-white/10 bg-obsidianCard/98 backdrop-blur-xl px-5 py-4 space-y-3 font-mono text-xs uppercase tracking-wider" aria-label="Navigation mobile">
       <a href="index.html" class="block text-slate-300 hover:text-cyberGreen py-2">Accueil</a>
-      <a href="purkemet.html" class="block text-slate-300 hover:text-cyberGreen py-2">PurKemet B2B (Hôtels)</a>
+      <a href="purkemet.html" class="block text-slate-300 hover:text-cyberGreen py-2">PurKemet B2B</a>
       <a href="kmeh20.html" class="block text-slate-300 hover:text-cyberGreen py-2">Architecture K-MEH-20</a>
       <a href="datalake.html" class="block text-slate-300 hover:text-cyberGreen py-2">Maat Data Lake</a>
       <a href="carrieres.html" class="block text-slate-300 hover:text-cyberGreen py-2">Carrières</a>
@@ -542,7 +567,7 @@
       <hr class="border-white/10 my-2">
       <button type="button" onclick="if (window.openAdminLoginModal) window.openAdminLoginModal(); document.getElementById('mobileNavMenu').classList.add('hidden');" class="block w-full text-left text-kemetGoldBright py-2 font-bold">👑 Connexion Super-Admin</button>
       <a href="pwa.html" class="block text-cyberGreen py-2 font-bold">📱 Workstation Opérateur (PWA)</a>
-      <a href="dashboard.html" class="block text-kemetGoldBright py-2">🏨 Espace Client ESG</a>
+      <a href="dashboard.html" class="block text-kemetGoldBright py-2">🏢 Espace Client ESG</a>
       <a href="admin.html" class="block text-slate-400 hover:text-white py-2">👑 Control Tower DG</a>
     </nav>
   </header>
@@ -553,7 +578,7 @@
     <section class="pt-2 sm:pt-4 reveal">
       <div class="max-w-4xl mx-auto text-center space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyberGreen/10 border border-cyberGreen/40 text-cyberGreen text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyberGreen animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cyberGreen animate-pulse" aria-hidden="true"></span>
           <span>🏛️ Manifeste Institutionnel · Industrial Illusion SARL</span>
         </div>
 
@@ -562,66 +587,66 @@
         </h2>
 
         <p class="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-3xl mx-auto">
-          Éditeur de logiciels industriels et d'infrastructures cyber-physiques souveraines. Notre mission est d'opérer <strong class="text-cyberGreen">l'inversion de destin panafricaine</strong> : prendre ce qui constitue le plus lourd passif environnemental de l'Afrique — la prolifération incontrôlée des déchets et la saturation des décharges à ciel ouvert — et le métamorphoser en son <strong class="text-kemetGoldBright">actif économique, énergétique et social le plus précieux</strong>.
+          Opérateur de valorisation industrielle B2B et concepteur de systèmes cyber-physiques souverains basé à Marrakech. Notre mission est d'impulser, depuis le <strong class="text-white">Royaume du Maroc</strong>, <strong class="text-cyberGreen">une mutation circulaire durable</strong> : capter à la source les gisements professionnels de matières secondaires aujourd'hui sous-exploités, désengorger durablement les centres d'enfouissement et métamorphoser ces ressources en <strong class="text-kemetGoldBright">actifs industriels, énergétiques et sociaux à haute valeur ajoutée</strong>.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
-          <span class="px-3 py-1 rounded-md bg-cyberGreen/10 border border-cyberGreen/40 text-cyberGreen text-[10px] font-mono font-bold uppercase tracking-widest">Conforme Loi 28-00</span>
-          <span class="px-3 py-1 rounded-md bg-kemetGold/10 border border-kemetGold/40 text-kemetGoldBright text-[10px] font-mono font-bold uppercase tracking-widest">CNDP n° 09-08</span>
-          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/20 text-white text-[10px] font-mono font-bold uppercase tracking-widest">Préparation dépôt OMPIC</span>
+          <span class="px-3 py-1 rounded-md bg-cyberGreen/10 border border-cyberGreen/40 text-cyberGreen text-[10px] font-mono font-bold uppercase tracking-widest">Conforme Loi n° 28-00</span>
+          <span class="px-3 py-1 rounded-md bg-kemetGold/10 border border-kemetGold/40 text-kemetGoldBright text-[10px] font-mono font-bold uppercase tracking-widest">Loi n° 09-08 (CNDP)</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/20 text-white text-[10px] font-mono font-bold uppercase tracking-widest">Stratégie PI Structurée · OMPIC</span>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center pt-3 font-mono">
-          <a href="#tracks" class="btn btn-g text-xs !py-3 px-6">Explorer les Deux Modèles →</a>
-          <a href="datalake.html" class="btn btn-au text-xs !py-3 px-6">Accéder au Data Lake</a>
+          <a href="#tracks" class="btn btn-g text-xs !py-3 px-6">Explorer Nos Deux Axes →</a>
+          <a href="datalake.html" class="btn btn-au text-xs !py-3 px-6">Accéder au Maat Data Lake</a>
         </div>
       </div>
     </section>
 
     <div class="animated-divider" aria-hidden="true"></div>
 
-    <!-- ═══════════ 2 · EXPORT DE DEUX MODÈLES ═══════════ -->
+    <!-- ═══════════ 2 · DEUX AXES COMPLÉMENTAIRES ═══════════ -->
     <section id="tracks" class="reveal">
       <div class="text-center max-w-3xl mx-auto space-y-2 mb-8">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Stratégie d'Exportation</span>
-        <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Deux Modèles Souverains Complémentaires</h3>
-        <p class="text-xs sm:text-sm text-slate-300 font-sans">Standardisés, modulaires, déployables. De Marrakech vers les corridors logistiques africains puis vers les mégapoles asiatiques.</p>
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Architecture Opérationnelle &amp; R&amp;D</span>
+        <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Deux Axes Souverains Complémentaires et Séquentiels</h3>
+        <p class="text-xs sm:text-sm text-slate-300 font-sans">Portés par une entité juridique unique de droit marocain (<strong class="text-white">Industrial Illusion SARL</strong> opérant par établissement principal à Marrakech puis par succursales régionales), avec une ambition de déploiement vers l'axe atlantique, les corridors africains et l'international.</p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-4">
-        <!-- TRACK 1 -->
-        <div class="track-card track1 space-y-3">
+        <!-- AXE 1 : PURKEMET B2B (PHASES 1 & 2) -->
+        <div class="track-card track0 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="track-card__badge">Track 1 · Modèle Lourd</span>
-            <span class="text-3xl">🏗️</span>
+            <span class="track-card__badge">Axe 1 · Phases 1 &amp; 2 (Socle Opérationnel)</span>
+            <span class="text-3xl" aria-hidden="true">🚛</span>
           </div>
-          <h4 class="font-kemetTitle text-xl sm:text-2xl font-black text-white">K-MEH-20 · Infrastructure Industrielle</h4>
+          <h4 class="font-kemetTitle text-xl sm:text-2xl font-black text-white">PurKemet B2B &amp; Maat OS · Collecte &amp; Valorisation</h4>
           <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-            L'infrastructure matérielle modulaire (pyramide tronquée 56m × 56m) usinée en modules <strong class="text-white">Skid ISO</strong> dans le pôle manufacturier de <strong class="text-kemetGoldBright">Kénitra (Atlantic Free Zone)</strong>. Une usine biologique et thermodynamique capable de transformer 20 000 t/an de déchets résiduels en matières secondaires pures (Grade A ≥ 98,5 %) et en énergie décentralisée en boucle fermée (<strong class="text-white">Kemet Loop</strong>).
+            Le service opérationnel de collecte sélective, de purification à sec et de conditionnement haute densité à coût zéro (<strong class="text-white">0 MAD</strong>) pour l'ensemble des structures professionnelles B2B (industries, logistique, grande distribution, cliniques hors soins, campus, tertiaire, hôtels et restaurants), piloté par l'application <strong class="text-cyberGreen">PWA Maat OS</strong>, la double pesée connectée IoT Bluetooth et le scellement cryptographique DLT (<strong class="text-white">Maat Data Lake · Merkle Root SHA-256 &amp; OpenTimestamps</strong>).
           </p>
           <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans pt-2 border-t border-white/10">
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Modules Skid ISO · assemblage 90 jours sur site</span></li>
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Usinage souverain · Kénitra Atlantic Free Zone</span></li>
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Capacité 20 000 t/an · Grade A ≥ 98,5 %</span></li>
-            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Boucle énergétique fermée · Kemet Loop</span></li>
+            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Workstation mobile PWA Offline-First · Android &amp; iOS</span></li>
+            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Double pesée contradictoire P1/P2 · tolérance d'écart &lt; 3 %</span></li>
+            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Scellement cryptographique DLT · Certificat ESG mensuel vérifiable</span></li>
+            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Service B2B à 0 MAD · strict respect de la Loi n° 28-00 (100 % fraction sèche)</span></li>
           </ul>
         </div>
 
-        <!-- TRACK 0 -->
-        <div class="track-card track0 space-y-3">
+        <!-- AXE 2 : K-MEH-20 (PHASE 3 R&D) -->
+        <div class="track-card track1 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="track-card__badge">Track 0 · Modèle Logistique</span>
-            <span class="text-3xl">🚛</span>
+            <span class="track-card__badge">Axe 2 · Phase 3 (R&amp;D Industrielle)</span>
+            <span class="text-3xl" aria-hidden="true">🏗️</span>
           </div>
-          <h4 class="font-kemetTitle text-xl sm:text-2xl font-black text-white">PurKemet B2B &amp; Maat OS · Captation Décentralisée</h4>
+          <h4 class="font-kemetTitle text-xl sm:text-2xl font-black text-white">K-MEH-20 · Unité Modulaire Cyber-Physique</h4>
           <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-            La plateforme logicielle de captation décentralisée à coût zéro (<strong class="text-white">0 MAD</strong>) pour les producteurs B2B (hôtels, riads, commerces, industries), pilotée par application <strong class="text-cyberGreen">PWA</strong>, double pesée certifiée IoT Bluetooth et traçabilité notariée blockchain (Maat Data Lake + Hyperledger Fabric + Bitcoin OTS).
+            L'infrastructure matérielle modulaire en forme de pyramide tronquée, conçue en <strong class="text-white">modules Skid ISO</strong> avec un objectif d'assemblage industriel au sein de la <strong class="text-kemetGoldBright">Zone d'Accélération Industrielle (ZAI) de Kénitra</strong> à horizon 2030. Cette architecture éco-conçue en circuit fermé (en phase de brevetage auprès de l'OMPIC) vise une capacité cible de 20 000 t/an par unité et relève d'un cycle d'investissement dédié et indépendant de PurKemet.
           </p>
           <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans pt-2 border-t border-white/10">
-            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Workstation mobile PWA · iOS + Android</span></li>
-            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Double pesée P1/P2 · variance Δ ≤ 3 %</span></li>
-            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Notarisation blockchain · opposabilité légale</span></li>
-            <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Contrats B2B à 0 MAD · conformité Loi 28-00</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Modules Skid ISO pré-qualifiés · objectif opérationnel horizon 2030</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Assemblage industriel visé · Zone d'Accélération Industrielle (ZAI) de Kénitra</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Capacité cible : 20 000 t/an par unité · standard Grade A &ge; 98 %</span></li>
+            <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Architecture éco-conçue en circuit fermé (objectif zéro rejet liquide)</span></li>
           </ul>
         </div>
       </div>
@@ -634,29 +659,29 @@
       <div class="text-center max-w-3xl mx-auto space-y-2 mb-8">
         <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Le Verrou Stratégique · Le Moat</span>
         <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Trois Barrières Inimitables</h3>
-        <p class="text-xs sm:text-sm text-slate-300 font-sans">Ce qui rend le modèle inviolable : la donnée, l'éthique circulaire, la dignité humaine.</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-sans">Ce qui rend le modèle résilient : la traçabilité numérique, l'éthique circulaire, la dignité humaine.</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-4">
         <div class="moat-card space-y-3">
-          <div class="text-3xl">🧠</div>
-          <h4 class="font-kemetTitle text-lg font-black text-white">La Puissance des Données</h4>
+          <div class="text-3xl" aria-hidden="true">🧠</div>
+          <h4 class="font-kemetTitle text-lg font-black text-white">La Puissance de la Traçabilité</h4>
           <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-            Le <strong class="text-cyberGreen">Maat Data Lake</strong> et l'<strong class="text-cyberGreen">Africa-Polymer-Dataset</strong> accumulent des millions d'empreintes spectrales NIR réelles qui entraînent nos propres modèles d'IA industrielle (Computer Vision de tri optique). Un actif de données propriétaire monétisable auprès des multinationales FMCG.
+            Le <strong class="text-cyberGreen">Maat Data Lake</strong> consolide en temps réel les pesées contradictoires P1/P2, les contrôles de pureté matière (Grade A &ge; 98 %) et les bilans d'émissions de CO₂ évitées vérifiables par QR Code, tout en structurant progressivement le référentiel empirique <strong class="text-cyberGreen">Africa-Polymer-Dataset</strong> au service de la R&amp;D de Phase 3.
           </p>
         </div>
         <div class="moat-card space-y-3">
-          <div class="text-3xl">🌱</div>
+          <div class="text-3xl" aria-hidden="true">🌱</div>
           <h4 class="font-kemetTitle text-lg font-black text-white">L'Économie Circulaire avant le Seul Profit</h4>
           <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-            Un modèle conçu pour <strong class="text-white">régénérer les territoires</strong> et prolonger la durée de vie des sols et infrastructures publiques avant la recherche exclusive du dividende. Le profit existe, pérenne, car adossé à l'utilité physique réelle des matières.
+            Un modèle conçu pour <strong class="text-white">régénérer les territoires</strong>, désengorger les centres d'enfouissement technique et prolonger la durée de vie des sols et infrastructures publiques avant la recherche court-termiste du dividende. La rentabilité est pérenne car adossée à l'utilité physique réelle des matières.
           </p>
         </div>
         <div class="moat-card space-y-3">
-          <div class="text-3xl">🛡️</div>
+          <div class="text-3xl" aria-hidden="true">🛡️</div>
           <h4 class="font-kemetTitle text-lg font-black text-white">La Dignité Humaine comme Pilier</h4>
           <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-            Éradication de la précarité par le <strong class="text-white">salariat CDI digne</strong>, la protection biométrique SIL-3 (montre Kemet Pulse qui ralentit la ligne sans pénalité salariale en cas de fatigue) et les <strong class="text-kemetGoldBright">Actions de Classe B</strong> redistribuant 20 à 30 % des dividendes d'infrastructure aux travailleurs de terrain.
+            Recul de la précarité par des <strong class="text-white">emplois stables déclarés en CDI</strong> (rémunération supérieure au SMIG, couverture CNSS/AMO), des Équipements de Protection Individuelle (EPI) certifiés et une enveloppe statutaire cible de <strong class="text-kemetGoldBright">20 % des résultats nets</strong> dédiée au welfare collectif et, au-delà de 36 mois d'exploitation, aux <strong class="text-kemetGoldBright">Actions de Classe B</strong> sans droit de vote.
           </p>
         </div>
       </div>
@@ -669,40 +694,40 @@
       <div class="text-center max-w-3xl mx-auto space-y-2 mb-8">
         <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Architecture Industrielle</span>
         <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Les Quatre Piliers de l'Écosystème</h3>
-        <p class="text-xs sm:text-sm text-slate-300 font-sans">Chaque brique est un composant souverain, développé en interne, protégé par dépôt OMPIC.</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-sans">Chaque brique s'inscrit dans une stratégie de protection OMPIC structurée (code source Maat OS, marques PurKemet et architecture R&amp;D K-MEH-20 en phase de brevetage).</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="pillar-card g tilt-card" data-pillar="maat" role="button" tabindex="0" onmouseenter="window.pillarBeep('maat')" onclick="window.openPillar('maat')">
           <div class="holo-shine"></div>
-          <div class="text-3xl mb-2">⚙️</div>
+          <div class="text-3xl mb-2" aria-hidden="true">⚙️</div>
           <h4 class="font-kemetTitle text-lg font-black text-white">Maat OS</h4>
           <p class="text-[11px] font-mono text-cyberGreen mb-2 uppercase tracking-widest">Cyber-Physical OS</p>
-          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Le système d'exploitation unificateur qui orchestre la collecte, la pesée, la logistique et la notarisation en un seul flux cyber-physique.</p>
+          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Le système d'exploitation propriétaire développé en interne qui orchestre la collecte, la double pesée Bluetooth, le routage logistique, le scellement DLT et les Certificats ESG.</p>
         </div>
 
         <div class="pillar-card g tilt-card" data-pillar="purkemet" role="button" tabindex="0" onmouseenter="window.pillarBeep('purkemet')" onclick="window.openPillar('purkemet')">
           <div class="holo-shine"></div>
-          <div class="text-3xl mb-2">♻️</div>
+          <div class="text-3xl mb-2" aria-hidden="true">♻️</div>
           <h4 class="font-kemetTitle text-lg font-black text-white">PurKemet B2B</h4>
-          <p class="text-[11px] font-mono text-cyberGreen mb-2 uppercase tracking-widest">Captation à 0 MAD</p>
-          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">La logistique de captation décentralisée à coût zéro. Les hôtels, riads et restaurants bénéficient d'un enlèvement professionnel gratuit conforme Loi 28-00.</p>
+          <p class="text-[11px] font-mono text-cyberGreen mb-2 uppercase tracking-widest">Collecte B2B à 0 MAD</p>
+          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Le service opérationnel de collecte sélective à coût zéro pour les industries, cliniques, campus, commerces, bureaux et acteurs hôteliers, conforme à la Loi n° 28-00.</p>
         </div>
 
         <div class="pillar-card au tilt-card" data-pillar="kmeh20" role="button" tabindex="0" onmouseenter="window.pillarBeep('kmeh20')" onclick="window.openPillar('kmeh20')">
           <div class="holo-shine"></div>
-          <div class="text-3xl mb-2">🏗️</div>
+          <div class="text-3xl mb-2" aria-hidden="true">🏗️</div>
           <h4 class="font-kemetTitle text-lg font-black text-white">K-MEH-20</h4>
-          <p class="text-[11px] font-mono text-kemetGoldBright mb-2 uppercase tracking-widest">Hub Modulaire</p>
-          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">L'infrastructure matérielle modulaire usinée à Kénitra Atlantic Free Zone. Pyramide tronquée 56m × 56m, déployable en 90 jours sur tout terrain africain.</p>
+          <p class="text-[11px] font-mono text-kemetGoldBright mb-2 uppercase tracking-widest">Axe R&amp;D Phase 3</p>
+          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">L'unité industrielle modulaire en pyramide tronquée (modules Skid ISO, cible d'assemblage ZAI Kénitra à horizon 2030), architecture propriétaire en phase de brevetage OMPIC.</p>
         </div>
 
         <div class="pillar-card w tilt-card" data-pillar="datalake" role="button" tabindex="0" onmouseenter="window.pillarBeep('datalake')" onclick="window.openPillar('datalake')">
           <div class="holo-shine"></div>
-          <div class="text-3xl mb-2">🔐</div>
+          <div class="text-3xl mb-2" aria-hidden="true">🔐</div>
           <h4 class="font-kemetTitle text-lg font-black text-white">Maat Data Lake</h4>
-          <p class="text-[11px] font-mono text-white mb-2 uppercase tracking-widest">Registre Notarié</p>
-          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Le registre de vérité blockchain. Hyperledger Fabric v2.5 + ancrage quotidien Bitcoin via OpenTimestamps. Chaque kilogramme est opposable légalement.</p>
+          <p class="text-[11px] font-mono text-white mb-2 uppercase tracking-widest">Registre Scellé DLT</p>
+          <p class="text-[11px] text-slate-300 font-sans leading-relaxed">Le registre opérationnel d'intégrité scellé par empreinte cryptographique (Merkle Root SHA-256 &amp; OpenTimestamps). Chaque lot est vérifiable lors des audits ESG et ISO 14001.</p>
         </div>
       </div>
     </section>
@@ -712,36 +737,36 @@
     <!-- ═══════════ 5 · TERMINAL D'EXPANSION HOLOGRAPHIQUE + ROADMAP ═══════════ -->
     <section class="reveal">
       <div class="text-center max-w-3xl mx-auto space-y-2 mb-8">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Vision 2026 – 2050</span>
-        <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Du Maroc vers l'Afrique, puis vers l'Asie</h3>
-        <p class="text-xs sm:text-sm text-slate-300 font-sans">Deux moteurs convergents, un seul destin continental.</p>
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Trajectoire 2026 – 2050</span>
+        <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Du Maroc vers l'Afrique, puis vers l'International</h3>
+        <p class="text-xs sm:text-sm text-slate-300 font-sans">Deux axes convergents, une trajectoire industrielle enracinée dans le Royaume.</p>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-4">
 
-        <!-- ═══ TERMINAL D'EXPANSION · REMPLACE LA CARTE ═══ -->
+        <!-- ═══ TERMINAL D'EXPANSION ═══ -->
         <div class="lg:col-span-7 glass-panel p-4 sm:p-6 space-y-3 relative overflow-hidden">
           <div class="scanner-beam" aria-hidden="true"></div>
 
           <!-- Header -->
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <span class="text-xs font-mono font-bold text-cyberGreen uppercase tracking-widest">Terminal d'Expansion · Double Moteur</span>
-            <span class="text-[10px] font-mono text-slate-500">2 vecteurs · 1 destin</span>
+            <span class="text-xs font-mono font-bold text-cyberGreen uppercase tracking-widest">Terminal d'Expansion · Double Axe</span>
+            <span class="text-[10px] font-mono text-slate-500">2 axes · 1 entité</span>
           </div>
 
           <!-- Tabs -->
           <div class="holo-tabs" role="tablist" aria-label="Vues du terminal d'expansion">
             <button type="button" class="holo-tab is-active" data-tab="moteurs" role="tab" aria-selected="true">
-              ⟡ Le Double Moteur Industriel
+              ⟡ Le Double Axe Industriel
             </button>
             <button type="button" class="holo-tab gold" data-tab="ubuntu" role="tab" aria-selected="false">
-              𓂀 Manifeste Ubuntu
+              𓂀 Manifeste Kemet &amp; Ubuntu
             </button>
           </div>
 
-          <!-- ═══ PANEL 1 · DOUBLE MOTEUR (SVG BLUEPRINT CAD) ═══ -->
+          <!-- ═══ PANEL 1 · DOUBLE AXE (SVG BLUEPRINT CAD) ═══ -->
           <div class="holo-panel is-active" id="holo-panel-moteurs" role="tabpanel">
-            <svg class="holo-svg" viewBox="0 0 800 540" role="img" aria-label="Schéma industriel du double moteur d'expansion Industrial Illusion">
+            <svg class="holo-svg" viewBox="0 0 800 540" role="img" aria-label="Schéma industriel du double axe d'expansion Industrial Illusion">
               <defs>
                 <pattern id="cad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
                   <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,255,163,0.05)" stroke-width="1"/>
@@ -774,14 +799,14 @@
               <path d="M 780 520 L 740 520 M 780 520 L 780 480" stroke="#00FFA3" stroke-width="1.2" fill="none" opacity="0.5"/>
 
               <!-- TOP LABELS -->
-              <text x="150" y="50" fill="#00FFA3" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle">MOTEUR 0</text>
-              <text x="150" y="65" fill="#94A3B8" font-size="8" text-anchor="middle">MODÈLE LOGISTIQUE</text>
+              <text x="150" y="50" fill="#00FFA3" font-size="9.5" font-weight="700" letter-spacing="1.5" text-anchor="middle">AXE 1 · PHASES 1 &amp; 2</text>
+              <text x="150" y="65" fill="#94A3B8" font-size="8" text-anchor="middle">LOGISTIQUE B2B</text>
 
-              <text x="400" y="50" fill="#E8C86A" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle">PÔLE</text>
-              <text x="400" y="65" fill="#94A3B8" font-size="8" text-anchor="middle">MARRAKECH</text>
+              <text x="400" y="50" fill="#E8C86A" font-size="9.5" font-weight="700" letter-spacing="1.5" text-anchor="middle">PÔLE NATIONAL</text>
+              <text x="400" y="65" fill="#94A3B8" font-size="8" text-anchor="middle">MARRAKECH · AGADIR</text>
 
-              <text x="650" y="50" fill="#E8C86A" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle">MOTEUR 1</text>
-              <text x="650" y="65" fill="#94A3B8" font-size="8" text-anchor="middle">MODÈLE LOURD</text>
+              <text x="650" y="50" fill="#E8C86A" font-size="9.5" font-weight="700" letter-spacing="1.5" text-anchor="middle">AXE 2 · PHASE 3 R&amp;D</text>
+              <text x="650" y="65" fill="#94A3B8" font-size="8" text-anchor="middle">UNITÉ MODULAIRE</text>
 
               <!-- ═══ LEFT ENGINE · PURKEMET (logistics) ═══ -->
               <g>
@@ -810,11 +835,11 @@
                 </g>
 
                 <text x="150" y="360" fill="#00FFA3" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle">PURKEMET B2B</text>
-                <text x="150" y="376" fill="#94A3B8" font-size="8" text-anchor="middle">0 MAD · IoT BLE · PWA</text>
-                <text x="150" y="392" fill="#64748B" font-size="7" text-anchor="middle">CAPTATION DÉCENTRALISÉE</text>
+                <text x="150" y="376" fill="#94A3B8" font-size="8" text-anchor="middle">0 MAD · IoT BLE · MAAT OS</text>
+                <text x="150" y="392" fill="#64748B" font-size="7" text-anchor="middle">COLLECTE MULTI-SECTEURS</text>
               </g>
 
-              <!-- ═══ RIGHT ENGINE · K-MEH-20 (industrial) ═══ -->
+              <!-- ═══ RIGHT ENGINE · K-MEH-20 (industrial R&D) ═══ -->
               <g>
                 <circle cx="650" cy="270" r="60" fill="url(#kmeh-glow)">
                   <animate attributeName="r" values="60;70;60" dur="3.2s" repeatCount="indefinite"/>
@@ -833,7 +858,7 @@
                   <polygon points="-30,-20 -7,-26 11,-18 -12,-12" fill="rgba(232,200,106,0.15)" stroke="#E8C86A" stroke-width="1"/>
                   <polygon points="-30,-20 -12,-12 -12,2 -30,-6" fill="rgba(232,200,106,0.07)" stroke="#E8C86A" stroke-width="1"/>
                   <polygon points="-12,-12 11,-18 11,-4 -12,2" fill="rgba(232,200,106,0.11)" stroke="#E8C86A" stroke-width="1"/>
-                  <!-- Kemet Loop energy pulse -->
+                  <!-- Module energy pulse -->
                   <circle cx="24" cy="0" r="3" fill="#E8C86A"/>
                   <circle cx="24" cy="0" r="8" fill="none" stroke="#E8C86A" stroke-width="0.8" opacity="0.6">
                     <animate attributeName="r" values="8;15;8" dur="2.4s" repeatCount="indefinite"/>
@@ -842,8 +867,8 @@
                 </g>
 
                 <text x="650" y="360" fill="#E8C86A" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle">K-MEH-20</text>
-                <text x="650" y="376" fill="#94A3B8" font-size="8" text-anchor="middle">56×56m · Kénitra AFZ</text>
-                <text x="650" y="392" fill="#64748B" font-size="7" text-anchor="middle">SKIDS ISO · KEMET LOOP</text>
+                <text x="650" y="376" fill="#94A3B8" font-size="8" text-anchor="middle">Brevetage OMPIC · Cible ZAI Kénitra</text>
+                <text x="650" y="392" fill="#64748B" font-size="7" text-anchor="middle">MODULES SKID · HORIZON 2030</text>
               </g>
 
               <!-- ═══ CENTER HUB · MARRAKECH ═══ -->
@@ -859,7 +884,7 @@
                   <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
                 </circle>
                 <text x="400" y="320" fill="#E8C86A" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle" font-family="Cinzel, serif">MARRAKECH</text>
-                <text x="400" y="335" fill="#94A3B8" font-size="7" text-anchor="middle">HUB PILOTE · 2026</text>
+                <text x="400" y="335" fill="#94A3B8" font-size="7" text-anchor="middle">HUB PILOTE · TAMANSOURT</text>
               </g>
 
               <!-- ═══ FLOW LINES · Engines → Hub ═══ -->
@@ -881,7 +906,7 @@
                 <animate attributeName="stroke-dashoffset" values="0;-30" dur="2s" repeatCount="indefinite"/>
               </path>
 
-              <!-- ═══ EXPANSION BEAMS · Hub → Asie (up-right) ═══ -->
+              <!-- ═══ EXPANSION BEAMS · Hub → International (up-right) ═══ -->
               <path d="M 430 245 Q 560 160 720 130" stroke="#F472B6" stroke-width="1.2" fill="none" stroke-dasharray="3 5" opacity="0.6">
                 <animate attributeName="stroke-dashoffset" values="0;-25" dur="1.8s" repeatCount="indefinite"/>
               </path>
@@ -899,7 +924,7 @@
               <circle cx="560" cy="470" r="4" fill="#00FFA3"/>
               <text x="560" y="490" fill="#94A3B8" font-size="7" text-anchor="middle" letter-spacing="1">NAIROBI</text>
 
-              <!-- ═══ ASIA DESTINATION NODES ═══ -->
+              <!-- ═══ INTERNATIONAL DESTINATION NODES ═══ -->
               <circle cx="720" cy="130" r="4" fill="#F472B6"/>
               <text x="720" y="118" fill="#F472B6" font-size="7" text-anchor="middle" letter-spacing="1">DUBAÏ</text>
 
@@ -908,21 +933,21 @@
             </svg>
           </div>
 
-          <!-- ═══ PANEL 2 · MANIFESTE UBUNTU ═══ -->
+          <!-- ═══ PANEL 2 · MANIFESTE KEMET & UBUNTU ═══ -->
           <div class="holo-panel" id="holo-panel-ubuntu" role="tabpanel">
             <div class="space-y-3">
               <!-- Slogan -->
               <div class="p-4 bg-gradient-to-br from-kemetGold/10 via-transparent to-cyberGreen/5 rounded-xl border border-kemetGold/40 text-center">
-                <div class="text-[10px] font-mono text-kemetGoldBright uppercase tracking-widest mb-2">Slogan</div>
+                <div class="text-[10px] font-mono text-kemetGoldBright uppercase tracking-widest mb-2">Vision Fondatrice · Kemet</div>
                 <p class="font-kemetTitle text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-cyberGreen via-emerald-300 to-kemetGoldBright leading-snug">
-                  « Métamorphoser le passif continental en or souverain : faire du déchet le trésor de notre siècle. »
+                  « De la Terre Fertile de Kemet à l'industrie souveraine : faire de la matière régénérée la richesse durable de notre siècle. »
                 </p>
               </div>
 
               <!-- Ubuntu -->
               <div class="p-4 bg-black/60 rounded-xl border border-cyberGreen/30 space-y-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-2xl">𓂀</span>
+                  <span class="text-2xl" aria-hidden="true">𓂀</span>
                   <span class="text-[10px] font-mono font-bold text-cyberGreen uppercase tracking-widest">Manifeste Ubuntu</span>
                 </div>
                 <p class="font-kemetTitle text-sm sm:text-base italic text-white text-center border-l-2 border-cyberGreen pl-4 py-1">
@@ -930,21 +955,21 @@
                   <span class="block text-[10px] font-mono not-italic text-slate-400 mt-1">(Umuntu ngumuntu ngabantu)</span>
                 </p>
                 <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-                  Notre modèle économique n'est pas une mécanique extractive unilatérale. C'est une <strong class="text-cyberGreen">symbiose d'économie circulaire</strong> où l'émancipation du travailleur de terrain, la rentabilité des partenaires et la préservation territoriale sont indissociables.
+                  Notre modèle économique n'est pas une mécanique extractive unilatérale. C'est une <strong class="text-cyberGreen">symbiose d'économie circulaire</strong> où la dignité du collaborateur de terrain, la performance des organisations partenaires et la préservation territoriale sont indissociables.
                 </p>
               </div>
 
               <!-- Kirikou & Karabà -->
               <div class="p-4 bg-black/60 rounded-xl border border-kemetGold/40 space-y-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-2xl">🌍</span>
+                  <span class="text-2xl" aria-hidden="true">🌍</span>
                   <span class="text-[10px] font-mono font-bold text-kemetGoldBright uppercase tracking-widest">L'Épine de Karabà</span>
                 </div>
                 <p class="text-[11px] text-slate-300 font-sans leading-relaxed italic">
-                  La prolifération des déchets et l'empoisonnement des terres africaines sont comparables à <strong class="text-white not-italic">l'épine venimeuse plantée dans le dos de la sorcière Karabà</strong> — une malédiction qui tarit les sources et condamne les villages à la soif.
+                  L'enfouissement linéaire des ressources et la pression environnementale exercée sur les territoires sont comparables à <strong class="text-white not-italic">l'épine plantée dans le dos de Karabà</strong> — une entrave qui tarit les sources et freine la prospérité collective.
                 </p>
                 <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
-                  À l'image de <strong class="text-kemetGoldBright">Kirikou</strong>, dont la grandeur réside dans la lucidité et le refus de la fatalité, Industrial Illusion ne combat pas les symptômes : notre ingénierie <strong class="text-white">extrait l'épine à la racine</strong>. Le déchet cesse d'être un poison pour devenir la source d'eau vive, d'énergie et de prospérité industrielle du continent.
+                  À l'image de <strong class="text-kemetGoldBright">Kirikou</strong>, dont la grandeur réside dans la lucidité et le refus de la fatalité, Industrial Illusion ne se limite pas aux symptômes : notre ingénierie <strong class="text-white">extrait l'épine à la racine</strong>. Le déchet cesse d'être une charge passive pour devenir une source de matière, d'énergie et de prospérité industrielle pour le Royaume et le continent.
                 </p>
               </div>
             </div>
@@ -953,36 +978,36 @@
         </div>
         <!-- ═══ FIN TERMINAL D'EXPANSION ═══ -->
 
-        <!-- TIMELINE (inchangée) -->
+        <!-- TIMELINE -->
         <div class="lg:col-span-5 glass-panel g p-4 sm:p-6 space-y-3">
           <div class="border-b border-white/10 pb-2">
-            <span class="text-xs font-mono font-bold text-cyberGreen uppercase tracking-widest">Roadmap Stratégique</span>
+            <span class="text-xs font-mono font-bold text-cyberGreen uppercase tracking-widest">Feuille de Route Stratégique</span>
             <h4 class="font-kemetTitle text-lg font-black text-white mt-1">2026 → 2050</h4>
           </div>
 
-          <div class="timeline-track" role="tablist" aria-label="Jalons de la roadmap">
+          <div class="timeline-track" role="tablist" aria-label="Jalons de la feuille de route">
             <button type="button" class="timeline-step is-active" data-year="2026" role="tab" onclick="window.selectYear('2026', this)">
               <span class="year-badge">2026</span>
               Pilote Marrakech
             </button>
             <button type="button" class="timeline-step" data-year="2028" role="tab" onclick="window.selectYear('2028', this)">
-              <span class="year-badge">2028</span>
-              Hubs Royaume
+              <span class="year-badge">2027–2029</span>
+              Axe Atlantique
             </button>
             <button type="button" class="timeline-step" data-year="2035" role="tab" onclick="window.selectYear('2035', this)">
-              <span class="year-badge">2035</span>
-              Corridors Afrique
+              <span class="year-badge">2030–2035</span>
+              Phase 3 &amp; Afrique
             </button>
             <button type="button" class="timeline-step" data-year="2050" role="tab" onclick="window.selectYear('2050', this)">
               <span class="year-badge">2050</span>
-              Continental + Asie
+              Vision Globale
             </button>
           </div>
 
           <div id="yearDetail" class="p-4 bg-black/60 rounded-xl border border-white/10 min-h-[120px] text-xs text-slate-300 font-sans leading-relaxed">
-            <div class="text-cyberGreen font-mono font-bold text-sm mb-1">2026 · Pilote Marrakech</div>
-            <p>Déploiement du premier hub K-MEH-20 à Marrakech. Captation initiale des gisements HoReCa (hôtels, riads, restaurants). Lancement de Maat OS et du registre Data Lake. Premiers 500 contrats PurKemet signés.</p>
-            <div class="mt-2 font-mono text-[10px] text-kemetGoldBright">Objectif : 10 000 t/an · 200 salariés</div>
+            <div class="text-cyberGreen font-mono font-bold text-sm mb-1">2026 · Pilote Marrakech &amp; Lancement PurKemet B2B</div>
+            <p>Déploiement du hub pilote PurKemet B2B à Marrakech-Tamansourt par l'entité unique Industrial Illusion SARL. Collecte sélective multi-secteurs de la fraction sèche (industries, logistique, grande distribution, cliniques hors soins, campus, tertiaire et hôtellerie), mise en production de Maat OS et scellement DLT dans le Maat Data Lake.</p>
+            <div class="mt-2 font-mono text-[10px] text-kemetGoldBright">Hub Pilote Marrakech-Tamansourt · Pureté Grade A &ge; 98 % · Maat OS Live</div>
           </div>
         </div>
       </div>
@@ -990,38 +1015,39 @@
 
     <div class="animated-divider" aria-hidden="true"></div>
 
-    <!-- ═══════════ 6 · COMPTEURS MÉTRIQUES ═══════════ -->
+    <!-- ═══════════ 6 · COMPTEURS MÉTRIQUES (HORIZON 2050) ═══════════ -->
     <section class="reveal">
       <div class="text-center max-w-3xl mx-auto space-y-2 mb-6">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Horizon 2050</span>
-        <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Les Chiffres de la Souveraineté</h3>
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">Ambition Prospective Long Terme · Horizon 2050</span>
+        <h3 class="font-kemetTitle text-2xl sm:text-4xl font-black text-white">Les Chiffres de la Vision Industrielle 2050</h3>
+        <p class="text-xs sm:text-sm text-slate-400 font-sans">Vision industrielle indicative à long terme liée au déploiement progressif de Phase 3 (projections d'impact non contractuelles).</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
         <div class="metric-card">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Tonnage Valorisé / An</span>
+          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Potentiel Matière Valorisée</span>
           <div class="metric-card__value" data-target="2000000" data-suffix=" t">0</div>
-          <span class="text-[10px] font-mono text-slate-500 block mt-1">Objectif 2050</span>
+          <span class="text-[10px] font-mono text-slate-500 block mt-1">Projection annuelle cible (2050)</span>
         </div>
         <div class="metric-card">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">CO₂e Évité</span>
+          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Potentiel CO₂e Évité</span>
           <div class="metric-card__value" data-target="3500000" data-suffix=" t">0</div>
-          <span class="text-[10px] font-mono text-slate-500 block mt-1">Émissions cumulées évitées</span>
+          <span class="text-[10px] font-mono text-slate-500 block mt-1">Potentiel cumulé d'évitement</span>
         </div>
         <div class="metric-card au">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Hubs K-MEH-20</span>
+          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Unités Modulaires Visées</span>
           <div class="metric-card__value" data-target="100" data-suffix="+">0</div>
-          <span class="text-[10px] font-mono text-slate-500 block mt-1">Déployés sur 2 continents</span>
+          <span class="text-[10px] font-mono text-slate-500 block mt-1">Déploiement progressif Phase 3</span>
         </div>
         <div class="metric-card au">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Brevets en Préparation</span>
-          <div class="metric-card__value" data-target="12" data-suffix="">0</div>
-          <span class="text-[10px] font-mono text-slate-500 block mt-1">Dépôt OMPIC en cours</span>
+          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Standard Pureté Matière Grade A</span>
+          <div class="metric-card__value" data-prefix="&ge; " data-target="98" data-suffix=" %">&ge; 98 %</div>
+          <span class="text-[10px] font-mono text-slate-500 block mt-1">Protocole qualité SOP-MAT-01</span>
         </div>
         <div class="metric-card au">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Salariés Copropriétaires</span>
+          <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Collaborateurs Associés</span>
           <div class="metric-card__value" data-target="5000" data-suffix="+">0</div>
-          <span class="text-[10px] font-mono text-slate-500 block mt-1">Actions de Classe B</span>
+          <span class="text-[10px] font-mono text-slate-500 block mt-1">Enveloppe statutaire 20 % (CDI)</span>
         </div>
       </div>
     </section>
@@ -1032,85 +1058,87 @@
     <section class="reveal">
       <div class="glass-panel p-5 sm:p-8 space-y-6">
         <div class="max-w-3xl space-y-2">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">RSE · Socialisme Privé</span>
-          <h3 class="font-kemetTitle text-2xl sm:text-3xl font-black text-white">Gouvernance Sociale &amp; Paradigme des Actions de Classe B</h3>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyberGreen">RSE · Modèle Économique Inclusif &amp; Welfare Collectif</span>
+          <h3 class="font-kemetTitle text-2xl sm:text-3xl font-black text-white">Gouvernance Sociale, Welfare &amp; Actions de Classe B</h3>
           <p class="text-sm text-slate-300 font-sans leading-relaxed">
-            Industrial Illusion refuse le modèle extractif traditionnel. Nous construisons un capitalisme d'infrastructure où les travailleurs de terrain sont <strong class="text-white">copropriétaires de l'outil de production</strong> qu'ils opèrent quotidiennement.
+            Industrial Illusion rejette les schémas informels précaires. Sous l'unicité juridique d'<strong class="text-white">Industrial Illusion SARL</strong>, nous bâtissons un modèle industriel inclusif qui protège socialement nos équipes dès le premier jour et associe à long terme les collaborateurs stabilisés en CDI à la performance nette de l'entreprise.
           </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
           <div class="p-5 bg-black/60 rounded-2xl border border-white/10 space-y-3">
-            <div class="text-3xl">🛡️</div>
-            <h4 class="text-white font-bold text-base">Intégration des Mikhala</h4>
+            <div class="text-3xl" aria-hidden="true">🛡️</div>
+            <h4 class="text-white font-bold text-base">Formalisation &amp; Protection des Équipes</h4>
             <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans">
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Formalisation en CDI avec couverture CNSS</span></li>
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>EPI certifiés SIL-3 fournis et renouvelés</span></li>
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Montre biométrique Kemet Pulse · arrêt d'urgence SIL-3</span></li>
-              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Mutuelle santé famille prise en charge</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Emplois de dépôt déclarés en CDI avec rémunération nette garantie supérieure au SMIG</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Couverture sociale légale complète (CNSS, AMO et formation professionnelle)</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Équipements de Protection Individuelle (EPI) certifiés fournis et renouvelés gratuitement</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyberGreen font-bold">▸</span><span>Protection sociale complémentaire et formations sécurité autofinancées</span></li>
             </ul>
           </div>
 
           <div class="p-5 bg-black/60 rounded-2xl border border-kemetGold/40 space-y-3">
-            <div class="text-3xl">💎</div>
-            <h4 class="text-white font-bold text-base">Actions de Classe B</h4>
+            <div class="text-3xl" aria-hidden="true">💎</div>
+            <h4 class="text-white font-bold text-base">Enveloppe Statutaire de 20 % &amp; Actions de Classe B</h4>
             <ul class="space-y-1.5 text-[11px] text-slate-300 font-sans">
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Distribution statutaire de <strong class="text-white">20 à 30 %</strong> des dividendes sociétaux d'infrastructure</span></li>
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Attribution progressive selon Échelon Maât (Bronze → Kemet Elite)</span></li>
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Voix consultative aux assemblées d'infrastructure</span></li>
-              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Statut de copropriétaire inaliénable après 35 tonnes</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Enveloppe statutaire cible de <strong class="text-white">20 % des résultats nets</strong> incluant le financement du welfare collectif</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Dotation intégralement immobilisée en réserve statutaire durant les <strong class="text-white">36 premiers mois</strong></span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span>Mécanisme d'intéressement ouvert à compter du <strong class="text-white">37e mois</strong> aux salariés stabilisés en CDI</span></li>
+              <li class="flex items-start gap-2"><span class="text-kemetGoldBright font-bold">▸</span><span><strong class="text-white">Actions de Classe B</strong> sans droit de vote, préservant l'unicité de gouvernance de la société</span></li>
             </ul>
           </div>
         </div>
 
         <div class="p-4 bg-cyberGreen/5 rounded-xl border border-cyberGreen/30 text-xs text-slate-300 font-sans">
-          <strong class="text-cyberGreen font-mono">Vision 2050 :</strong> 5 000+ salariés copropriétaires, chacun bénéficiaire direct de la valeur créée par son travail. Une innovation de gouvernance sans équivalent sur le continent africain.
+          <strong class="text-cyberGreen font-mono">Ambition Sociale 2050 :</strong> à l'échelle du déploiement continental de Phase 3, associer durablement des milliers de collaborateurs qualifiés en CDI aux fruits de la performance opérationnelle — un levier structurant de fidélisation, de sécurité et d'excellence matière (Grade A &ge; 98 %).
         </div>
       </div>
     </section>
 
     <div class="animated-divider" aria-hidden="true"></div>
 
-    <!-- ═══════════ 8 · LEADERSHIP ═══════════ -->
+    <!-- ═══════════ 8 · LEADERSHIP & PROPRIÉTÉ INTELLECTUELLE ═══════════ -->
     <section class="reveal">
       <div class="grid lg:grid-cols-12 gap-4">
         <div class="lg:col-span-7 glass-panel au p-5 sm:p-8 space-y-4">
           <div class="space-y-2">
             <span class="text-xs font-mono font-bold uppercase tracking-widest text-kemetGoldBright">Direction Générale</span>
             <h3 class="font-kemetTitle text-2xl sm:text-3xl font-black text-white">Roberto Passarella</h3>
-            <p class="text-xs font-mono text-cyberGreen">Fondateur &amp; Directeur Général</p>
+            <p class="text-xs font-mono text-cyberGreen">Fondateur &amp; Directeur Général · Industrial Illusion SARL</p>
           </div>
 
           <blockquote class="text-sm text-slate-300 font-sans italic border-l-2 border-kemetGold pl-4 leading-relaxed">
-            « Notre priorité n'est pas de gérer des déchets. Notre priorité est de <strong class="text-white not-italic">reconstruire un tissu industriel souverain</strong> qui transforme un passif continental en actif stratégique — et qui redistribue cette valeur à ceux qui la produisent sur le terrain. »
+            « Notre priorité n'est pas simplement de gérer des déchets. Notre priorité est de <strong class="text-white not-italic">bâtir un tissu industriel souverain</strong> qui métamorphose des gisements sous-exploités en actifs stratégiques — et qui associe équitablement à cette valeur celles et ceux qui la produisent sur le terrain. »
           </blockquote>
 
           <div class="p-4 bg-black/60 rounded-xl border border-white/10 space-y-2 font-mono text-xs">
             <div class="text-slate-400 text-[10px] uppercase tracking-wider">Serment d'intégrité industrielle :</div>
             <p class="text-slate-300 font-sans text-[11px] leading-relaxed">
-              Aucune décision d'ingénierie, aucune clause contractuelle, aucune allocation de dividendes ne sera jamais dissociée de la sécurité physique des opérateurs et de la dignité des travailleurs de terrain.
+              Aucune décision d'ingénierie, aucune clause contractuelle, aucune création de valeur ne sera jamais dissociée de la sécurité physique des opérateurs, de la rigueur réglementaire et de la dignité des équipes de terrain.
             </p>
           </div>
 
           <div class="p-3 bg-black/60 rounded-xl border border-white/10 font-mono text-xs space-y-1">
             <div class="text-slate-400 text-[10px] uppercase tracking-wider">Siège opérationnel :</div>
-            <div class="text-white font-bold">Préfecture de Marrakech · Région Marrakech-Safi</div>
+            <div class="text-white font-bold">Préfecture de Marrakech · Région Marrakech-Safi, Royaume du Maroc</div>
             <div class="text-cyberGreen font-bold break-all">r.passarella@industrialillusion.ma</div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 glass-panel g p-5 sm:p-8 space-y-4">
-          <div class="text-3xl">📜</div>
-          <h4 class="font-kemetTitle text-xl font-black text-white">Sécurité Juridique &amp; Rétention Propriétaire</h4>
-          <p class="text-xs text-slate-300 font-sans leading-relaxed">
-            Plateforme propriétaire avancée, en cours de développement et de préparation au dépôt auprès de l'<strong class="text-white">OMPIC</strong>. Les algorithmes de réconciliation P1/P2, les modèles spectraux NIR et les pipelines de notarisation font l'objet d'une rétention légale stricte.
-          </p>
-          <div class="p-3 bg-black/60 rounded-xl border border-kemetGold/30 font-mono text-[10px] space-y-1">
-            <div class="text-kemetGoldBright font-bold">Accès Data Room sous NDA :</div>
-            <div class="text-slate-300">Dossiers financiers Series A et documentation technique</div>
+        <div class="lg:col-span-5 glass-panel g p-5 sm:p-8 space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="text-3xl" aria-hidden="true">📜</div>
+            <h4 class="font-kemetTitle text-xl font-black text-white">Propriété Intellectuelle &amp; Virtual Data Room</h4>
+            <p class="text-xs text-slate-300 font-sans leading-relaxed">
+              <strong class="text-white">Industrial Illusion SARL</strong> déploie une <strong class="text-white">stratégie de protection OMPIC structurée</strong> (code source <strong class="text-cyberGreen">Maat OS</strong>, marques <strong class="text-cyberGreen">PurKemet</strong> et architecture R&amp;D <strong class="text-kemetGoldBright">K-MEH-20</strong> en phase de brevetage). Les protocoles détaillés de réconciliation pondérale P1/P2 et les schémas d'ingénierie modulaire de Phase 3 relèvent du secret des affaires.
+            </p>
+            <div class="p-3 bg-black/60 rounded-xl border border-kemetGold/30 font-mono text-[10px] space-y-1">
+              <div class="text-kemetGoldBright font-bold">Accès Virtual Data Room sous NDA :</div>
+              <div class="text-slate-300">Documentation méthodologique, protocoles SOP-MAT-01 et dossiers techniques R&amp;D après signature préalable d'un accord de confidentialité (NDA).</div>
+            </div>
           </div>
           <a href="datalake.html" class="btn btn-au w-full text-xs !py-2.5">
-            Demander l'Accréditation Data Room →
+            Demander l'Accréditation Virtual Data Room →
           </a>
         </div>
       </div>
@@ -1126,7 +1154,7 @@
           Construire Ensemble la <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberGreen via-emerald-300 to-kemetGoldBright">Souveraineté Industrielle Africaine</span>
         </h3>
         <p class="text-sm text-slate-300 font-sans max-w-2xl mx-auto">
-          Investisseurs institutionnels, partenaires industriels, institutions publiques : rejoignez l'écosystème Industrial Illusion.
+          Entreprises B2B, partenaires industriels, institutions publiques et investisseurs qualifiés : rejoignez l'écosystème Industrial Illusion.
         </p>
       </div>
       <div class="flex flex-col sm:flex-row justify-center gap-3 font-mono">
@@ -1141,9 +1169,9 @@
 
   <footer class="border-t border-white/10 py-6 sm:py-8 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2 font-mono">
-      <p>© <span id="year">2026</span> Industrial Illusion SARL — Deep Tech Systems · Éditeur de logiciels industriels souverains. Tous droits réservés.</p>
-      <p class="text-[9px] sm:text-[10px]">Siège social : Préfecture de Marrakech, Région Marrakech-Safi, Royaume du Maroc · Conforme Loi 28-00 &amp; Loi CNDP n° 09-08</p>
-      <p class="text-[9px] sm:text-[10px] text-slate-600">K-MEH-20 · Maat OS · PurKemet B2B · Maat Data Lake — Propriété intellectuelle exclusive de la société.</p>
+      <p>© <span id="year">2026</span> Industrial Illusion SARL — Deep Tech Systems · Opérateur de valorisation industrielle B2B &amp; éditeur de systèmes souverains. Tous droits réservés.</p>
+      <p class="text-[9px] sm:text-[10px]">Siège social : Préfecture de Marrakech, Région Marrakech-Safi, Royaume du Maroc · Conforme aux Lois n° 28-00 &amp; n° 09-08 (CNDP)</p>
+      <p class="text-[9px] sm:text-[10px] text-slate-600">K-MEH-20 · Maat OS · PurKemet B2B · Maat Data Lake — Stratégie de protection OMPIC structurée d'Industrial Illusion SARL.</p>
     </div>
   </footer>
 
@@ -1158,7 +1186,7 @@
       </div>
       <div class="space-y-2.5">
         <a href="pwa.html" class="btn btn-g w-full !py-3 font-bold block text-center">📱 Workstation Opérateur (PWA)</a>
-        <a href="dashboard.html" class="btn btn-au w-full !py-3 font-bold block text-center">🏨 Espace Client ESG B2B</a>
+        <a href="dashboard.html" class="btn btn-au w-full !py-3 font-bold block text-center">🏢 Espace Client ESG B2B</a>
         <a href="admin.html" class="btn btn-o w-full !py-3 font-bold block text-center">👑 Control Tower Direction</a>
       </div>
     </div>
@@ -1173,7 +1201,7 @@
       </div>
       <form id="adminLoginForm" onsubmit="window.handleAdminLogin(event)" class="space-y-2.5" novalidate>
         <div>
-          <label for="adm_email" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Email *</label>
+          <label for="adm_email" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">E-mail *</label>
           <input id="adm_email" type="email" name="email" required autocomplete="username" placeholder="admin@industrialillusion.ma" class="inp">
         </div>
         <div>
@@ -1231,6 +1259,23 @@
     }
     window.ensureInit = function () { getSB(); };
 
+    /* RESET LOGIN FLAGS & BOUTON CONNEXION MULTI-CLIC */
+    function resetLoginFlags() {
+      window.__loginModalOpen = false;
+      window.__isLoginOpen = false;
+      window.__loginOpening = false;
+      if (window.Maat) {
+        window.Maat.__loginModalOpen = false;
+        window.Maat.isLoginOpen = false;
+      }
+      document.body.style.overflow = '';
+      var b = document.getElementById('loginBtn');
+      if (b) {
+        b.disabled = false;
+        b.style.pointerEvents = 'auto';
+      }
+    }
+
     /* MODAL HELPERS */
     function openModal(id) {
       var m = document.getElementById(id);
@@ -1244,18 +1289,25 @@
       var m = document.getElementById(id);
       if (!m) return;
       m.classList.add('hidden'); m.classList.remove('flex');
-      document.body.style.overflow = '';
+      resetLoginFlags();
     }
 
-    window.openLoginModal = function () { openModal('loginModal'); };
+    window.openLoginModal = function () { resetLoginFlags(); openModal('loginModal'); };
     window.closeLoginModal = function () { closeModal('loginModal'); };
-    window.openAdminLoginModal = function () { openModal('adminLoginModal'); };
+    window.openAdminLoginModal = function () { resetLoginFlags(); openModal('adminLoginModal'); };
     window.closeAdminLoginModal = function () { closeModal('adminLoginModal'); };
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         window.closeLoginModal();
         window.closeAdminLoginModal();
+        var um = document.getElementById('universalLoginModal');
+        if (um && !um.classList.contains('hidden')) {
+          um.classList.add('hidden');
+          um.classList.remove('flex');
+          um.style.display = 'none';
+          resetLoginFlags();
+        }
       }
     });
     document.addEventListener('click', function (e) {
@@ -1285,9 +1337,9 @@
       var original = btn.textContent;
       var email = String(document.getElementById('adm_email').value || '').trim().toLowerCase();
       var password = String(document.getElementById('adm_password').value || '');
-      if (!email || !password) return toast('Email et mot de passe requis.', 'warn');
+      if (!email || !password) return toast('E-mail et mot de passe requis.', 'warn');
       var sb = getSB();
-      if (!sb) return toast('Service Supabase indisponible.', 'err');
+      if (!sb) return toast('Service d\'authentification indisponible.', 'err');
       btn.disabled = true;
       btn.textContent = 'Authentification…';
       try {
@@ -1305,7 +1357,7 @@
         if (!isAdminUser(user, profileRow)) {
           await sb.auth.signOut();
           btn.disabled = false; btn.textContent = original;
-          return toast('Ce compte n\'a pas les privilèges Super-Admin.', 'err');
+          return toast('Ce compte ne dispose pas des privilèges Super-Admin.', 'err');
         }
         window.closeAdminLoginModal();
         toast('Session Super-Admin active. Redirection…', 'ok');
@@ -1316,12 +1368,10 @@
       }
     };
 
-    (function () {
-      window.openUniversalLogin = function () {
-        document.body.style.overflow = '';
-        window.openLoginModal();
-      };
-    })();
+    window.openUniversalLogin = function () {
+      resetLoginFlags();
+      window.openLoginModal();
+    };
 
     /* WEB AUDIO BEEP */
     function beep(freq, duration) {
@@ -1381,24 +1431,28 @@
     /* TIMELINE */
     var YEAR_DATA = {
       '2026': {
-        title: 'Pilote Marrakech & Dépôt PurKemet',
-        body: 'Déploiement du premier hub K-MEH-20 à Marrakech. Captation initiale des gisements HoReCa (hôtels, riads, restaurants). Lancement de Maat OS et du registre Data Lake. Premiers 500 contrats PurKemet signés.',
-        metric: '10 000 t/an · 200 salariés'
+        period: '2026',
+        title: 'Pilote Marrakech & Lancement PurKemet B2B',
+        body: 'Déploiement du hub pilote PurKemet B2B à Marrakech-Tamansourt par l\'entité unique Industrial Illusion SARL. Collecte sélective multi-secteurs de la fraction sèche (industries, logistique, grande distribution, cliniques hors soins, campus, tertiaire et hôtellerie), mise en production de Maat OS et scellement DLT dans le Maat Data Lake.',
+        metric: 'Hub Pilote Marrakech-Tamansourt · Pureté Grade A ≥ 98 % · Maat OS Live'
       },
       '2028': {
-        title: 'Hubs Régionaux Royaume & Usinage Kénitra',
-        body: 'Maillage territorial du Royaume du Maroc : Casablanca, Rabat, Tanger, Agadir. Usinage en série des modules K-MEH-20 à Kénitra Atlantic Free Zone. 20 hubs opérationnels.',
-        metric: '150 000 t/an · 1 200 salariés'
+        period: '2027–2029',
+        title: 'Déploiement Régional par Succursales (Axe Atlantique)',
+        body: 'Extension progressive par succursales régionales d\'Industrial Illusion SARL selon le standard reproductible « Hub-in-a-Box » sur le corridor atlantique (Agadir / Souss-Massa, Safi / Essaouira), suivie d\'une plateforme centrale à Casablanca.',
+        metric: 'Standard « Hub-in-a-Box » · Corridor Marrakech – Agadir – Safi/Essaouira'
       },
       '2035': {
-        title: 'Corridors Africains',
-        body: 'Expansion vers le Sénégal (Dakar), la Côte d\'Ivoire (Abidjan), le Nigéria (Lagos), le Kenya (Nairobi), l\'Égypte (Le Caire). Transfert technologique et formation des équipes locales.',
-        metric: '500 000 t/an · 2 500 salariés'
+        period: '2030–2035',
+        title: 'Prototypage Skid K-MEH-20 & Corridors Africains',
+        body: 'Qualification industrielle des premiers modules Skid K-MEH-20 visée au sein de la Zone d\'Accélération Industrielle (ZAI) de Kénitra à horizon 2030 (cycle d\'investissement dédié et indépendant de PurKemet), maillage national puis ouverture vers les grands corridors africains (Dakar, Abidjan, Lagos, Nairobi, Le Caire).',
+        metric: 'Horizon 2030 : Premiers Modules Skid · Ouverture Corridors Africains'
       },
       '2050': {
-        title: 'Continental + Expansion Asie',
-        body: '100+ hubs K-MEH-20 déployés en Afrique et en Asie (Dubaï, Singapour). 2 millions de tonnes valorisées annuellement. 5 000+ salariés copropriétaires via Actions de Classe B. Le modèle marocain devient référence mondiale.',
-        metric: '2 000 000 t/an · 5 000+ salariés'
+        period: 'Horizon 2050',
+        title: 'Rayonnement Continental & International',
+        body: 'Ambition prospective de long terme : déploiement à grande échelle des infrastructures modulaires K-MEH-20 et de l\'écosystème Maat OS sur les corridors africains et des marchés partenaires internationaux (Moyen-Orient, Asie), affirmant l\'ingénierie marocaine comme référence souveraine de l\'économie circulaire.',
+        metric: 'Projection Indicative 2050 : Rayonnement Continental & International'
       }
     };
 
@@ -1410,7 +1464,7 @@
       var box = document.getElementById('yearDetail');
       if (!data || !box) return;
       box.innerHTML =
-        '<div class="text-cyberGreen font-mono font-bold text-sm mb-1">' + year + ' · ' + data.title + '</div>' +
+        '<div class="text-cyberGreen font-mono font-bold text-sm mb-1">' + data.period + ' · ' + data.title + '</div>' +
         '<p>' + data.body + '</p>' +
         '<div class="mt-2 font-mono text-[10px] text-kemetGoldBright">' + data.metric + '</div>';
       beep(660 + (parseInt(year, 10) - 2026) * 15, 90);
@@ -1419,13 +1473,14 @@
     /* METRICS COUNTERS */
     function animateCounter(el, target, duration) {
       var start = performance.now();
+      var prefix = el.dataset.prefix || '';
       var suffix = el.dataset.suffix || '';
       function step(now) {
         var elapsed = now - start;
         var progress = Math.min(elapsed / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
         var value = Math.floor(target * eased);
-        el.textContent = value.toLocaleString('fr-FR') + suffix;
+        el.textContent = prefix + value.toLocaleString('fr-FR') + suffix;
         if (progress < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
@@ -1579,7 +1634,7 @@
         if (timer) clearTimeout(timer);
         timer = setTimeout(function () {
           if (clicks >= 5) {
-            showEeToast('👁️ SCEAU DE MAÂT · VERITAS APERTA');
+            showEeToast('👁️ SCEAU DE MAAT · VERITAS APERTA');
             triggerGoldRain();
           }
           clicks = 0;
@@ -1620,7 +1675,7 @@
     }
 
     try {
-      console.info('%c[APROPOS] v4.0 · holo-terminal · ubuntu-kirikou · 2-tracks · moat', 'color:#00FFA3;font-weight:bold;background:#0A0D10;padding:3px 6px;border-radius:4px;');
+      console.info('%c[APROPOS] v4.1 · holo-terminal · kemet-ubuntu · 2-axes · moat', 'color:#00FFA3;font-weight:bold;background:#0A0D10;padding:3px 6px;border-radius:4px;');
     } catch (e) {}
 
   })();
